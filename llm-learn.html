@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<!--
+  © 2026 Jalal Raeisi (جلال رئیسی). All rights reserved.
+  Author & owner: Jalal Raeisi — M.Sc. in Artificial Intelligence, M.Sc. student in Bioinformatics
+  https://www.linkedin.com/in/jalal-raeisi-46870b128
+  Copying, republishing, modifying or commercial use without the author's written permission is prohibited.
+-->
+<meta name="author" content="Jalal Raeisi | جلال رئیسی">
+<meta name="copyright" content="© 2026 Jalal Raeisi. All rights reserved.">
+<meta name="creator" content="Jalal Raeisi">
+<link rel="author" href="https://www.linkedin.com/in/jalal-raeisi-46870b128">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"آموزش تعاملی مدل‌های زبانی: از بایگرام تا ترنسفورمر","inLanguage":"fa","dateCreated":"2026-12-13","copyrightYear":2026,
+ "author":{"@type":"Person","name":"Jalal Raeisi","alternateName":"جلال رئیسی","jobTitle":"M.Sc. in Artificial Intelligence; M.Sc. student in Bioinformatics","sameAs":["https://www.linkedin.com/in/jalal-raeisi-46870b128"]},
+ "copyrightHolder":{"@type":"Person","name":"Jalal Raeisi","alternateName":"جلال رئیسی","sameAs":["https://www.linkedin.com/in/jalal-raeisi-46870b128"]}}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزش تعاملی مدل‌های زبانی: بایگرام، ترایگرام، بیز و دما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#eef1f6; --panel:#fff; --ink:#17202e; --mute:#5d6b80; --line:#dbe1ea;
+  --c1:#0f8a7e; --c2:#4f46c8; --c3:#c77700; --c4:#d23c5a; --c5:#1f6fb5; --c6:#b0409b; --c7:#8a6d1c; --c8:#3d4a5c; --c9:#6d4c9f; --c10:#2e7d32; --c11:#0b7285; --c12:#9c5b00; --c13:#a8325e; --c14:#5a6b00; --c15:#7b1fa2; --c16:#455a64; --c17:#e65100; --c18:#37474f; --c19:#6d4c41; --c20:#00796b; --c21:#ad1457;
+  --acc:var(--c1);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;line-height:1.9;font-size:16px}
+header{padding:36px 20px 8px;max-width:980px;margin:0 auto}
+h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.5}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+nav{max-width:980px;margin:22px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--mute);padding:8px 18px;border-radius:10px;cursor:pointer;border-bottom:3px solid transparent;transition:.2s}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--tab)}
+nav button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:14px 20px 60px}
+section{display:none;background:var(--panel);border:1px solid var(--line);border-inline-start:6px solid var(--acc);border-radius:14px;padding:24px}
+section.on{display:block}
+section h2{margin:0 0 4px;font-size:1.4rem;color:var(--acc)}
+.lead{margin:0 0 16px;color:var(--mute);max-width:70ch}
+.formula{direction:ltr;text-align:left;background:#f6f8fb;border:1px dashed var(--acc);border-radius:10px;padding:10px 16px;font-family:'Vazirmatn',monospace;font-size:1.05rem;margin:12px 0;overflow-x:auto}
+.formula.live{font-weight:700;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.row2{grid-template-columns:1fr}}
+label{display:block;font-weight:500;font-size:.92rem;margin-bottom:4px}
+.inputs{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.inputs div{flex:1;min-width:130px}
+input[type=text],select{width:100%;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,select:focus{border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:.85rem}
+td.num{font-variant-numeric:tabular-nums}
+tr.flash{animation:fl .6s ease-out}
+@keyframes fl{from{background:color-mix(in srgb,var(--acc) 22%,transparent)}to{background:transparent}}
+tr.hit td{background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--acc);vertical-align:middle;margin-inline-end:8px;transition:width .4s}
+.chartbox{position:relative;height:260px}
+.note{margin:10px 0;padding:10px 14px;border-radius:10px;background:#fff6e5;border:1px solid #f0d49b;color:#6b4300;font-size:.93rem}
+.note.empty{background:#f6f8fb;border-color:var(--line);color:var(--mute)}
+.scroll{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:500;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:3px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:.9rem;background:#fff;transition:.25s}
+.chip.a{border-color:var(--c3);background:#fff2dc}
+.chip.b{border-color:var(--c2);background:#ecebfb}
+.chip.a.b{border-color:var(--ink);background:linear-gradient(90deg,#fff2dc 50%,#ecebfb 50%);font-weight:700}
+.legend{font-size:.85rem;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--c4)}
+.tval{font-size:2rem;font-weight:800;color:var(--c4);font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 20px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.picked{display:inline-block;font-size:1.4rem;font-weight:800;padding:2px 18px;border-radius:12px;background:var(--acc);color:#fff;animation:pop .35s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.vals{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ds{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 24px;margin-bottom:16px}
+.ds h2{margin:0 0 2px;font-size:1.15rem}
+.ds p{margin:0 0 8px;color:var(--mute)}
+.ds ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;counter-reset:n}
+.ds li{counter-increment:n}
+.ds li::before{content:counter(n,persian) "  ";color:var(--mute);font-size:.8rem}
+.ds b{font-weight:700}
+.tip{background:color-mix(in srgb,var(--acc) 9%,#fff);border-radius:10px;padding:10px 16px;margin:0 0 14px}
+.try{margin:14px 0 0;padding:10px 16px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:.93rem}
+.try b{color:var(--ink)}
+.hint{font-size:.82rem;color:var(--mute);margin:-8px 0 12px}
+.path{margin:0 0 12px;min-height:36px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.path b{font-size:1.15rem;background:#f6f8fb;border:1px solid var(--acc);border-radius:10px;padding:2px 14px;animation:pop .3s}
+.btn.sm{padding:2px 12px;font-size:.85rem}
+tr.pick{cursor:pointer}
+tr.pick:hover td,tr.pick:focus-visible td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.heat{overflow-x:auto;margin:6px 0 14px}
+.heat table{width:auto;min-width:100%}
+.heat td{text-align:center;border:2px solid #fff;min-width:58px;font-size:.85rem;transition:background .3s}
+.heat td.mk{color:#9aa6b8;background:#f1f4f8}
+.heat th{white-space:nowrap}
+.heat th.q{cursor:pointer;color:var(--acc);font-weight:700}
+.heat tr.sel th.q{background:color-mix(in srgb,var(--acc) 16%,#fff);border-radius:8px}
+.heat tr.sel td{outline:2px solid var(--ink);outline-offset:-2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.chk input{margin-top:8px;accent-color:var(--c5)}
+.vb{display:inline-flex;align-items:flex-end;gap:2px;height:32px;vertical-align:middle;margin-inline-end:6px}
+.vb i{width:8px;border-radius:2px;background:var(--acc);transition:height .3s}
+.vb i.neg{background:#98a2b3}
+.blk{font:inherit;border:1.5px solid var(--acc);background:#fff;color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer;transition:.2s}
+.blk:hover,.blk.on{background:var(--acc);color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.stack{border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:140px;flex:1}
+.stack h3{margin:0;font-size:.88rem;color:var(--mute);font-weight:500;text-align:center}
+.arr{color:var(--mute);font-size:1.4rem}
+.btn.alt[aria-pressed=true]{background:var(--acc);color:#fff}
+.mono{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{border-inline-start:4px solid var(--acc);padding:6px 14px;margin:10px 0;background:#f8fafc;border-radius:8px}
+.stage p{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+.hrow{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.hc{padding:2px 10px;border-radius:8px;font-size:.85rem;border:1px solid var(--line)}
+.step{padding:4px 14px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,#fff);font-size:.9rem}
+dl{margin:8px 0 0;columns:2 300px}dt{font-weight:700;break-after:avoid}dd{margin:0 0 8px;color:var(--mute);font-size:.92rem}
+.goal{margin:0 0 12px;padding:6px 14px;border-radius:8px;background:#f6f8fb;font-size:.93rem}
+details.more{margin-top:14px;padding:8px 14px;border:1px solid var(--line);border-radius:10px}
+details.more p{margin:6px 0 0;color:var(--mute);font-size:.93rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+textarea{width:100%;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.cut{text-decoration:line-through;opacity:.4}
+.grp{flex-basis:100%;font-size:.8rem;color:var(--mute);margin:8px 0 0;font-weight:500}
+footer#own{max-width:980px;margin:0 auto;padding:18px 20px 40px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+footer#own p{margin:2px 0}
+footer#own .en{direction:ltr;text-align:left}
+footer#own a{color:var(--c5)}
+.tamper{background:#fdecea;border-bottom:3px solid #c0392b;color:#7a1f16;padding:10px 20px;text-align:center;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>مدل زبانی را از پایه بسازیم</h1>
+  <p class="legend" style="margin:0">تألیف و طراحی: جلال رئیسی · کارشناس ارشد هوش مصنوعی و دانشجوی کارشناسی ارشد بیوانفورماتیک</p>
+  <p>با یک دیتاست کوچک فارسی، بایگرام و ترایگرام را بشمارید، قضیهٔ بیز را روی جمله‌ها امتحان کنید و ببینید دما چطور انتخاب کلمهٔ بعدی را عوض می‌کند. همه‌چیز همان لحظه که چیزی را تغییر می‌دهید به‌روز می‌شود. <b>ترتیب تب‌ها همان ترتیب پیشنهادی یادگیری است</b>؛ پایین هر تب دکمهٔ مرحلهٔ بعد را می‌بینید.</p>
+</header>
+
+<nav role="tablist" aria-label="مفاهیم">
+  <button role="tab" aria-selected="true" data-tab="s18" style="--tab:var(--c18)">۱. نقشهٔ کل مسیر</button>
+  <span class="grp" role="presentation">فاز ۱: مبانی احتمال و مدل‌های شمارشی</span>
+  <button role="tab" aria-selected="false" data-tab="s3" style="--tab:var(--c3)">۲. احتمال شرطی و بیز</button>
+  <button role="tab" aria-selected="false" data-tab="s1" style="--tab:var(--c1)">۳. بایگرام</button>
+  <button role="tab" aria-selected="false" data-tab="s2" style="--tab:var(--c2)">۴. ترایگرام</button>
+  <button role="tab" aria-selected="false" data-tab="s14" style="--tab:var(--c14)">۵. ارزیابی و Perplexity</button>
+  <button role="tab" aria-selected="false" data-tab="s19" style="--tab:var(--c19)">۶. داده و پاک‌سازی</button>
+  <button role="tab" aria-selected="false" data-tab="s4" style="--tab:var(--c4)">۷. دما</button>
+  <span class="grp" role="presentation">فاز ۲: از کلمه تا شبکهٔ آموزش‌پذیر</span>
+  <button role="tab" aria-selected="false" data-tab="s15" style="--tab:var(--c15)">۸. توکن‌سازی BPE</button>
+  <button role="tab" aria-selected="false" data-tab="s6" style="--tab:var(--c6)">۹. بردار و Embedding</button>
+  <button role="tab" aria-selected="false" data-tab="s10" style="--tab:var(--c10)">۱۰. آموزش و Backprop</button>
+  <button role="tab" aria-selected="false" data-tab="s20" style="--tab:var(--c20)">۱۱. دستور آموزش (Adam)</button>
+  <button role="tab" aria-selected="false" data-tab="s7" style="--tab:var(--c7)">۱۲. LSTM</button>
+  <span class="grp" role="presentation">فاز ۳: ترنسفورمر</span>
+  <button role="tab" aria-selected="false" data-tab="s5" style="--tab:var(--c5)">۱۳. توجه</button>
+  <button role="tab" aria-selected="false" data-tab="s9" style="--tab:var(--c9)">۱۴. بلوک ترنسفورمر</button>
+  <button role="tab" aria-selected="false" data-tab="s8" style="--tab:var(--c8)">۱۵. ترنسفورمر کامل</button>
+  <span class="grp" role="presentation">فاز ۴: ساخت و بهره‌برداری از یک LLM</span>
+  <button role="tab" aria-selected="false" data-tab="s16" style="--tab:var(--c16)">۱۶. مقیاس و هزینه</button>
+  <button role="tab" aria-selected="false" data-tab="s21" style="--tab:var(--c21)">۱۷. استنتاج و KV-cache</button>
+  <button role="tab" aria-selected="false" data-tab="s11" style="--tab:var(--c11)">۱۸. روش‌های تولید</button>
+  <button role="tab" aria-selected="false" data-tab="s12" style="--tab:var(--c12)">۱۹. Fine-tuning</button>
+  <button role="tab" aria-selected="false" data-tab="s13" style="--tab:var(--c13)">۲۰. RLHF</button>
+  <button role="tab" aria-selected="false" data-tab="s17" style="--tab:var(--c17)">۲۱. پرامپت، زمینه و RAG</button>
+</nav>
+
+<main>
+  <div class="ds">
+    <h2>دیتاست: ۱۲ جملهٔ فارسی</h2>
+    <p>مدل ما فقط از همین جمله‌ها یاد می‌گیرد. هر عددی که در این صفحه می‌بینید از شمردن کلمه‌های همین جمله‌ها آمده است. <span id="dsStats"></span></p>
+    <ol id="dsList"></ol>
+  </div>
+  <!-- 1. Bigram -->
+  <section id="s1" style="--acc:var(--c1)">
+    <h2>بایگرام (Bigram)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> این همان احتمال شرطی مرحلهٔ قبل است، فقط به‌جای جمله‌ها، کلمه‌های پشت‌سرهم را می‌شماریم. بایگرام یعنی «دو کلمهٔ پشت‌سرهم». می‌پرسیم بعد از یک کلمه در جمله‌های بالا چه کلمه‌هایی آمده‌اند و هرکدام چند بار. هرچه بیشتر آمده باشد، احتمالش بیشتر است. <b>روی هر کلمهٔ پیشنهادی (در جدول یا ستون نمودار) کلیک کنید</b> تا به آن بروید و جمله را قدم‌به‌قدم بسازید.</p>
+    <div class="formula">P(w2 | w1) = Count(w1, w2) / Count(w1)</div>
+    <div class="inputs"><div><label for="bi1">کلمهٔ اول (w1)</label><input type="text" id="bi1" value="من" list="vocab" autocomplete="off"></div></div>
+    <p class="hint">کلمه را تایپ کنید یا کادر را خالی کنید تا فهرست کلمه‌ها باز شود.</p>
+    <div class="path" id="biPathBox"></div>
+    <div class="formula live" id="biFormula"></div>
+    <div class="row2">
+      <div><div id="biTable"></div></div>
+      <div class="chartbox"><canvas id="biChart" aria-label="نمودار احتمال بایگرام"></canvas></div>
+    </div>
+    <p class="try"><b>امتحان کنید:</b> کلمهٔ «به» را بنویسید و ببینید چرا «دانشگاه» محتمل‌تر از «مدرسه» است. بعد «رفتم» را بنویسید: چرا نتیجه‌ای نیست؟ (راهنمایی: به آخر جمله‌ها نگاه کنید.)</p>
+    <details><summary>همهٔ بایگرام‌های دیتاست</summary><div class="scroll"><table id="biAll"></table></div></details>
+  </section>
+
+  <!-- 2. Trigram -->
+  <section id="s2" style="--acc:var(--c2)">
+    <h2>ترایگرام (Trigram)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> ترایگرام یعنی «سه کلمهٔ پشت‌سرهم». برای حدس کلمهٔ بعدی از دو کلمهٔ قبلی کمک می‌گیریم، پس حدس دقیق‌تر می‌شود. اما گاهی آن دو کلمه را کنار هم ندیده‌ایم؛ آن‌وقت مدل فقط به کلمهٔ دوم نگاه می‌کند، یعنی همان بایگرام. <b>روی هر کلمهٔ پیشنهادی کلیک کنید</b> تا به جمله اضافه شود؛ دو کلمهٔ آخر خودکار زمینهٔ بعدی می‌شوند.</p>
+    <div class="formula">P(w3 | w1, w2) = Count(w1, w2, w3) / Count(w1, w2)</div>
+    <div class="inputs">
+      <div><label for="tr1">کلمهٔ اول (w1)</label><input type="text" id="tr1" value="من" list="vocab" autocomplete="off"></div>
+      <div><label for="tr2">کلمهٔ دوم (w2)</label><input type="text" id="tr2" value="امروز" list="vocab" autocomplete="off"></div>
+    </div>
+    <div class="path" id="trPathBox"></div>
+    <div id="trNote"></div>
+    <div class="formula live" id="trFormula"></div>
+    <div class="row2">
+      <div><div id="trTable"></div></div>
+      <div class="chartbox"><canvas id="trChart" aria-label="نمودار احتمال ترایگرام"></canvas></div>
+    </div>
+    <p class="try"><b>امتحان کنید:</b> «من امروز» را با «او امروز» عوض کنید. ترکیب دوم در دیتاست نیست؛ ببینید مدل چه می‌کند.</p>
+    <details><summary>همهٔ ترایگرام‌های دیتاست</summary><div class="scroll"><table id="trAll"></table></div></details>
+  </section>
+
+  <!-- 3. Bayes -->
+  <section id="s3" style="--acc:var(--c3)">
+    <h2>قضیهٔ بیز (Bayes)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> فرض کنید می‌دانیم جمله‌ای کلمهٔ B را دارد. حالا احتمال اینکه کلمهٔ A را هم داشته باشد چقدر است؟ در اینجا فقط جمله‌ها را می‌شماریم. فرمول بیز راهی است که از روی P(B|A) به P(A|B) برسیم. این مرحله پیش‌نیاز بایگرام است: P(w2|w1) هم یک احتمال شرطی است و همین‌طور با شمردن به دست می‌آید.</p>
+    <div class="formula">P(A | B) = P(B | A) · P(A) / P(B)</div>
+    <div class="inputs">
+      <div><label for="bA">رویداد A: جمله شامل این کلمه باشد</label><select id="bA"></select></div>
+      <div><label for="bB">شرط B: جمله شامل این کلمه باشد</label><select id="bB"></select></div>
+    </div>
+    <div class="formula live" id="bayesSteps"></div>
+    <p class="legend">جمله‌ها: <b style="color:var(--c3)">نارنجی</b> = دارای A، <b style="color:var(--c2)">بنفش</b> = دارای B، دو رنگ = هر دو</p>
+    <div class="chips" id="bayesChips"></div>
+    <div class="note empty" id="bayesCheck"></div>
+    <p class="try"><b>امتحان کنید:</b> A و B را جابه‌جا کنید. P(A|B) و P(B|A) برابر نیستند. این اشتباه رایج را همین‌جا ببینید.</p>
+  </section>
+
+  <!-- 4. Temperature -->
+  <section id="s4" style="--acc:var(--c4)">
+    <h2>دما (Temperature)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> دما مثل «جسارت» مدل است. در دمای پایین مدل تقریباً همیشه محتمل‌ترین کلمه را می‌گوید. در دمای بالا ریسک می‌کند و کلمه‌های کم‌احتمال هم شانس می‌گیرند. احتمال‌های اولیه همان‌هایی هستند که در بخش بایگرام دیدید.</p>
+    <div class="formula">p'ᵢ = pᵢ^(1/T) / Σⱼ pⱼ^(1/T)</div>
+    <div class="inputs">
+      <div><label for="tCtx">کلمهٔ قبلی (زمینه)</label><select id="tCtx"></select></div>
+      <div style="flex:2"><label for="tRange">دما (T)</label>
+        <div class="vals"><input type="range" id="tRange" min="0.1" max="2" step="0.05" value="1" style="flex:1;min-width:160px"><span class="tval" id="tVal">۱٫۰۰</span></div>
+        <div class="legend" id="tHint"></div></div>
+    </div>
+    <div class="row2">
+      <div><div id="tTable"></div><p class="legend" id="tEnt"></p></div>
+      <div class="chartbox"><canvas id="tChart" aria-label="نمودار توزیع پس از اعمال دما"></canvas></div>
+    </div>
+    <div style="margin-top:16px" class="vals">
+      <button class="btn" id="sample1">نمونه‌گیری</button>
+      <button class="btn alt" id="sample100">۱۰۰ بار نمونه‌گیری</button>
+      <span id="pickOut"></span>
+    </div>
+    <div class="legend" id="tally" style="margin-top:8px"></div>
+    <p class="try"><b>امتحان کنید:</b> دما را روی ۰٫۱ بگذارید و ۱۰۰ بار نمونه بگیرید. بعد روی ۲٫۰ بگذارید و دوباره امتحان کنید. فراوانی‌ها چه فرقی کردند؟</p>
+  </section>
+  <!-- 5. Attention -->
+  <section id="s5" style="--acc:var(--c5)">
+    <h2>توجه (Attention)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> بایگرام فقط یک کلمهٔ قبلی را می‌دید و ترایگرام دو تا. توجه به مدل اجازه می‌دهد برای هر کلمه کل جمله را نگاه کند و به هر کلمه یک «وزن اهمیت» بدهد. وزن‌ها جمعشان ۱۰۰٪ است. <b>روی هر کلمه در ستون راست جدول کلیک کنید</b> تا ببینید آن کلمه به کدام کلمه‌ها توجه می‌کند.</p>
+    <div class="formula">Attention(Q, K, V) = softmax( Q·Kᵀ / √d ) · V</div>
+    <div class="inputs">
+      <div style="flex:2"><label for="atSent">جمله</label><select id="atSent"></select></div>
+      <div style="flex:2"><label for="atT">دما (همان softmax بخش قبل)</label>
+        <div class="vals"><input type="range" id="atT" min="0.1" max="2" step="0.05" value="1" style="flex:1;min-width:120px"><span class="tval" id="atTVal" style="color:var(--c5)">۱٫۰۰</span></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="atMask" checked><span>ماسک علّی: هر کلمه فقط کلمه‌های قبلی و خودش را ببیند. مدل زبانی هنگام پیش‌بینی کلمهٔ بعدی چیزی از آینده نمی‌داند.</span></label>
+    <div class="heat" id="atHeat"></div>
+    <div class="row2">
+      <div id="atSteps"></div>
+      <div class="chartbox"><canvas id="atChart" aria-label="وزن‌های توجه برای کلمهٔ انتخاب‌شده"></canvas></div>
+    </div>
+    <div class="note empty">این یک نمونهٔ آموزشی است: هر کلمه فقط چهار ویژگی دارد (فاعل، زمان، اسم، فعل) و قاعده‌ها دست‌ساز هستند: فعل دنبال فاعل و اسم می‌گردد، فاعل و زمان دنبال فعل و ... . در مدل واقعی این بردارها و ماتریس‌ها از داده یاد گرفته می‌شوند و صدها بعد دارند.</div>
+    <p class="try"><b>امتحان کنید:</b> ماسک را خاموش کنید و ببینید فعل آخر جمله به چه کلمه‌هایی توجه می‌کند. بعد دما را روی ۰٫۱ بگذارید: توجه تقریباً کاملاً روی یک کلمه می‌افتد. روی ۲٫۰: بین همه پخش می‌شود.</p>
+  </section>
+  <!-- 6. Embedding -->
+  <section id="s6" style="--acc:var(--c6)">
+    <h2>از کلمه تا بردار: توکن‌سازی و Embedding</h2>
+    <p class="tip"><b>ساده بگوییم:</b> شبکه فقط عدد می‌فهمد. پس اول جمله را به کلمه‌ها (توکن) می‌شکنیم و به هر کدام یک شناسهٔ عددی می‌دهیم. بعد شناسه را به یک <b>بردار</b> (فهرستی از عددها) تبدیل می‌کنیم که معنای کلمه را نشان می‌دهد. کلمه‌های هم‌نقش بردارهای نزدیک دارند. در آخر جای هر کلمه در جمله هم به بردارش اضافه می‌شود.</p>
+    <div class="formula">PE(pos, 2i) = sin(pos / 10^(2i/d)) , PE(pos, 2i+1) = cos(pos / 10^(2i/d))</div>
+    <div class="inputs"><div style="flex:3"><label for="emText">جمله (کلمه‌های ناشناخته UNK می‌شوند)</label><input type="text" id="emText" value="من امروز به دانشگاه رفتم" autocomplete="off"></div></div>
+    <div class="scroll" style="max-height:none"><table id="emTable"></table></div>
+    <p class="legend">چهار عدد هر بردار به ترتیب: فاعل، زمان، اسم، فعل. در مدل واقعی ده‌ها تا هزاران عدد دارد و خودش یاد گرفته می‌شود.</p>
+    <h3 style="margin:18px 0 4px">کلمه‌ها در فضای بردار چقدر به هم نزدیک‌اند؟</h3>
+    <div class="inputs"><div><label for="emA">کلمهٔ اول</label><select id="emA"></select></div><div><label for="emB">کلمهٔ دوم</label><select id="emB"></select></div></div>
+    <div class="formula live" id="emSim"></div>
+    <div id="emNear" class="legend"></div>
+    <div class="note empty">بردارهای این صفحه دست‌ساز هستند و برای هر کلمه کمی تفاوت تصادفی ثابت دارند تا شبیه بردار واقعی شوند.</div>
+    <p class="try"><b>امتحان کنید:</b> «من» و «او» را مقایسه کنید، بعد «من» و «دانشگاه». یک جملهٔ دلخواه با کلمهٔ ناشناخته بنویسید و شناسهٔ ۰ را ببینید.</p>
+  </section>
+
+  <!-- 7. LSTM -->
+  <section id="s7" style="--acc:var(--c7)">
+    <h2>LSTM: حافظه با دروازه</h2>
+    <p class="tip"><b>ساده بگوییم:</b> LSTM جمله را کلمه‌به‌کلمه می‌خواند و یک «حافظه» (c) نگه می‌دارد. سه دروازه تصمیم می‌گیرند: چه چیزی از حافظه <b>فراموش</b> شود (f)، چه چیزی <b>وارد</b> شود (i) و چه چیزی به‌عنوان <b>خروجی</b> نشان داده شود (o). برخلاف بایگرام، خلاصه‌ای از کل گذشته در حافظه می‌ماند. اما باید کلمه‌ها را یکی‌یکی بخواند؛ توجه این قید را ندارد.</p>
+    <div class="formula">c<sub>t</sub> = f ⊙ c<sub>t-1</sub> + i ⊙ g &nbsp;&nbsp; h<sub>t</sub> = o ⊙ tanh(c<sub>t</sub>)</div>
+    <div class="inputs"><div style="flex:2"><label for="lsSent">جمله</label><select id="lsSent"></select></div>
+      <div class="vals" style="align-self:end"><button class="btn alt" id="lsPrev">قدم قبلی</button><button class="btn" id="lsNext">قدم بعدی</button><button class="btn alt" id="lsReset">از اول</button></div></div>
+    <div class="chips" id="lsTok"></div>
+    <div class="scroll" style="max-height:none"><table id="lsTable"></table></div>
+    <p id="lsMsg" class="tip" style="margin-top:12px"></p>
+    <div class="note empty">دروازه‌ها اینجا با قاعده‌های ساده ساخته شده‌اند: اگر کلمهٔ جدید یک ویژگی را دارد، حافظهٔ آن ویژگی بازنویسی می‌شود و بقیه نگه داشته می‌شوند. در LSTM واقعی وزن‌ها از داده یاد گرفته می‌شوند.</div>
+    <p class="try"><b>امتحان کنید:</b> جملهٔ ۱ را قدم‌به‌قدم بروید و ببینید حافظهٔ «فاعل» (من) تا آخر جمله باقی می‌ماند، ولی «اسم» با «دانشگاه» جای «به» را می‌گیرد.</p>
+  </section>
+
+  <!-- 8. Transformer -->
+  <section id="s8" style="--acc:var(--c8)">
+    <h2>ساختار ترنسفورمر</h2>
+    <p class="tip"><b>ساده بگوییم:</b> ترنسفورمر همین قطعه‌هایی است که دیدید، پشت هم چیده‌شده: توکن، Embedding، توجه و در پایان softmax. <b>روی هر قطعه کلیک کنید</b> تا توضیحش را ببینید. معماری را عوض کنید تا فرق Encoder و Decoder روشن شود.</p>
+    <div class="vals"><span>معماری:</span>
+      <button class="btn alt" data-mode="dec">فقط Decoder (مدل‌های مولد)</button>
+      <button class="btn alt" data-mode="ed">Encoder و Decoder (ترجمه)</button>
+      <button class="btn alt" data-mode="enc">فقط Encoder (BERT)</button></div>
+    <div class="inputs" style="margin-top:10px"><div><label for="tfN">تعداد لایه‌های تکراری (N)</label><input type="range" id="tfN" min="1" max="12" value="6"></div></div>
+    <p class="legend" id="tfMode"></p>
+    <div class="flow" id="tfFlow"></div>
+    <div class="note empty" id="tfDetail"></div>
+
+    <h3 style="margin:22px 0 4px">حلقهٔ تولید متن (Autoregressive)</h3>
+    <p class="lead">مدل زبانی یک کلمه تولید می‌کند، آن را به ورودی اضافه می‌کند و دوباره می‌پرسد «کلمهٔ بعدی چیست؟». در این صفحه به‌جای شبکه، از جدول‌های شمارشی ترایگرام و بایگرام خودمان استفاده می‌کنیم و دما و نمونه‌گیری را به آن‌ها وصل می‌کنیم.</p>
+    <div class="inputs"><div><label for="gnStart">کلمهٔ شروع</label><select id="gnStart"></select></div>
+      <div style="flex:2"><label for="gnT">دما</label><div class="vals"><input type="range" id="gnT" min="0.1" max="2" step="0.05" value="1" style="flex:1;min-width:120px"><span class="tval" id="gnTV">۱٫۰۰</span></div></div></div>
+    <div class="vals"><button class="btn" id="gnStep">یک کلمه تولید کن</button><button class="btn alt" id="gnAll">تا آخر جمله</button><button class="btn alt" id="gnReset">از اول</button></div>
+    <div class="path" id="gnSent" style="margin-top:12px"></div>
+    <div id="gnLast"></div>
+  </section>
+  <!-- 9. Transformer block -->
+  <section id="s9" style="--acc:var(--c9)">
+    <h2>یک بلوک ترنسفورمر: چندسر، Add &amp; Norm و FFN</h2>
+    <p class="tip"><b>ساده بگوییم:</b> یک بلوک ترنسفورمر برای هر کلمه چهار کار پشت‌سرهم انجام می‌دهد: ۱) چند «سر» توجه، هرکدام با یک نگاه متفاوت، به جمله نگاه می‌کنند. ۲) نتیجه به ورودی اضافه و عددها مرتب (نرمال) می‌شوند. ۳) یک شبکهٔ کوچک (FFN) اطلاعات را پردازش می‌کند. ۴) دوباره جمع و نرمال‌سازی. ترنسفورمر کامل همین بلوک است که N بار تکرار می‌شود.</p>
+    <div class="formula">x → MultiHead(x) → LayerNorm(x + ·) → FFN → LayerNorm(· + ·)</div>
+    <div class="inputs"><div style="flex:2"><label for="bkSent">جمله</label><select id="bkSent"></select></div>
+      <div style="flex:2"><label>سرها (خاموش‌کردن یک سر را امتحان کنید)</label>
+        <div class="vals"><label class="chk"><input type="checkbox" id="bkH0" checked>سر ۱</label><label class="chk"><input type="checkbox" id="bkH1" checked>سر ۲</label><label class="chk"><input type="checkbox" id="bkH2" checked>سر ۳</label></div></div></div>
+    <p class="legend">کلمه‌ای را که می‌خواهید بلوک پردازش کند انتخاب کنید (هر کلمه فقط کلمه‌های قبلی را می‌بیند):</p>
+    <div class="chips" id="bkTok"></div>
+    <div id="bkOut"></div>
+    <div class="note empty">سرها اینجا ساده و دست‌ساز هستند و خروجی‌شان میانگین‌گیری می‌شود. در مدل واقعی هر سر ماتریس‌های Q و K و V جدا دارد که یاد گرفته می‌شوند و خروجی سرها کنار هم گذاشته و با یک ماتریس دیگر ترکیب می‌شود. وزن‌های FFN هم تصادفی ثابت‌اند.</div>
+    <p class="try"><b>امتحان کنید:</b> کلمهٔ آخر را انتخاب کنید و فقط سر ۱ را روشن بگذارید، بعد فقط سر ۲. دو سر چه چیزهای متفاوتی را از جمله می‌گیرند؟</p>
+  </section>
+
+  <!-- 10. Training -->
+  <section id="s10" style="--acc:var(--c10)">
+    <h2>آموزش شبکه: Loss و Backpropagation</h2>
+    <p class="tip"><b>ساده بگوییم:</b> وزن‌های شبکه اول تصادفی‌اند و شبکه چیزی نمی‌داند. آموزش یعنی تکرار چهار قدم: شبکه حدس می‌زند، خطای حدسش (loss) را می‌سنجیم، با backpropagation می‌فهمیم هر وزن چقدر در خطا سهم داشته، و وزن‌ها را کمی در جهت کم‌شدن خطا تکان می‌دهیم. این یک شبکهٔ واقعی است که همین الان در مرورگر شما آموزش می‌بیند.</p>
+    <div class="flow"><span class="step">۱. پیش‌بینی (Forward)</span><span class="arr">←</span><span class="step">۲. محاسبهٔ Loss</span><span class="arr">←</span><span class="step">۳. گرادیان (Backprop)</span><span class="arr">←</span><span class="step">۴. اصلاح وزن‌ها</span></div>
+    <div class="formula">Loss = −log p(کلمهٔ درست) &nbsp;&nbsp;&nbsp; w ← w − η · ∂Loss/∂w</div>
+    <div class="inputs"><div style="flex:2"><label for="ntLR">نرخ یادگیری η (اندازهٔ هر قدم)</label>
+      <div class="vals"><input type="range" id="ntLR" min="0.1" max="5" step="0.1" value="2" style="flex:1;min-width:120px"><span class="tval" id="ntLRV" style="color:var(--c10)">۲٫۰</span></div></div></div>
+    <div class="vals"><button class="btn" id="ntRun">شروع آموزش</button><button class="btn alt" id="ntStep">یک گام</button><button class="btn alt" id="ntReset">ریست وزن‌ها</button></div>
+    <p class="legend" id="ntStats" style="margin-top:8px"></p>
+    <div class="chartbox"><canvas id="ntChart" aria-label="نمودار کاهش loss"></canvas></div>
+    <div class="inputs" style="margin-top:14px"><div><label for="ntCtx">کلمهٔ قبلی: شبکه چه فکر می‌کند؟</label><select id="ntCtx"></select></div></div>
+    <div id="ntTable"></div>
+    <p class="legend">گرادیان مثبت یعنی شبکه به این کلمه بیش‌ازحد اطمینان دارد و باید کم شود، و منفی یعنی باید زیاد شود. در پایان آموزش همه به صفر نزدیک می‌شوند.</p>
+    <div class="note empty">شبکه: Embedding شش‌بعدی + یک لایهٔ خطی + softmax، همان قطعه‌هایی که در ترنسفورمر هم هست. فقط حدود ۵۰ جفت کلمه دارد. خط خاکستری حد پایین loss است: آنتروپی خود دیتاست. چون بعد از «به» هم «دانشگاه» می‌آید هم «مدرسه»، هیچ مدلی نمی‌تواند زیر آن برود.</div>
+    <p class="try"><b>امتحان کنید:</b> نرخ یادگیری را روی ۰٫۱ و بعد ۵ بگذارید. کدام کندتر یا ناپایدارتر است؟ بعد کلمهٔ «به» را انتخاب کنید و احتمال شبکه را با احتمال واقعی مقایسه کنید.</p>
+  </section>
+
+    <!-- 11. Decoding -->
+  <section id="s11" style="--acc:var(--c11)">
+    <h2>روش‌های تولید: Greedy، Top-k، Top-p و Beam Search</h2>
+    <p class="tip"><b>ساده بگوییم:</b> مدل در هر گام فقط یک توزیع احتمال می‌دهد. اینکه کدام کلمه از آن بیرون بیاید به «روش تولید» بستگی دارد. <b>Greedy</b>: همیشه محتمل‌ترین. <b>دما</b>: توزیع را تیز یا صاف می‌کند. <b>Top-k</b>: فقط k کلمهٔ برتر شانس دارند. <b>Top-p</b>: کوچک‌ترین گروهی از کلمه‌ها که احتمالشان روی هم به p برسد. <b>Beam Search</b>: به‌جای یک مسیر، چند مسیر را هم‌زمان نگه می‌دارد.</p>
+    <div class="steps"><span class="step">توزیع مدل</span><span class="arr">←</span><span class="step">دما</span><span class="arr">←</span><span class="step">Top-k</span><span class="arr">←</span><span class="step">Top-p</span><span class="arr">←</span><span class="step">نرمال‌سازی و نمونه‌گیری</span></div>
+    <div class="inputs"><div><label for="dcCtx">کلمهٔ قبلی</label><select id="dcCtx"></select></div>
+      <div><label for="dcT">دما: <b id="dcTV"></b></label><input type="range" id="dcT" min="0.1" max="2" step="0.05" value="1"></div>
+      <div><label for="dcK">Top-k: <b id="dcKV"></b></label><input type="range" id="dcK" min="1" max="8" step="1" value="8"></div>
+      <div><label for="dcP">Top-p: <b id="dcPV"></b></label><input type="range" id="dcP" min="0.1" max="1" step="0.05" value="1"></div></div>
+    <div class="row2"><div id="dcTable"></div><div class="chartbox"><canvas id="dcChart" aria-label="توزیع قبل و بعد از فیلتر"></canvas></div></div>
+    <div class="vals" style="margin-top:12px"><button class="btn" id="dcSample">نمونه‌گیری</button><button class="btn alt" id="dcSample100">۱۰۰ بار</button><button class="btn alt" id="dcGreedy">Greedy</button><span id="dcPick"></span></div>
+    <div class="legend" id="dcTally" style="margin-top:8px"></div>
+    <h3 style="margin:24px 0 4px">Beam Search</h3>
+    <p class="lead">جمله را کلمه‌به‌کلمه می‌سازیم، اما در هر گام فقط B مسیرِ با بیشترین احتمال کل را نگه می‌داریم. B=۱ همان Greedy است.</p>
+    <div class="inputs"><div><label for="bmStart">کلمهٔ شروع</label><select id="bmStart"></select></div>
+      <div><label for="bmW">عرض Beam (B): <b id="bmWV"></b></label><input type="range" id="bmW" min="1" max="5" value="3"></div>
+      <div><label for="bmL">حداکثر گام: <b id="bmLV"></b></label><input type="range" id="bmL" min="2" max="6" value="5"></div></div>
+    <div id="bmOut"></div>
+    <div class="note empty">Beam Search بیشتر در ترجمه و خلاصه‌سازی به کار می‌رود، چون آنجا یک پاسخ «درست» هست. در گفت‌وگوی آزاد معمولاً نمونه‌گیری با دما و top-p را ترجیح می‌دهند، چون Beam متن تکراری و کسل‌کننده می‌سازد. جمله‌های کوتاه‌تر احتمال کل بیشتری دارند، پس در عمل احتمال را به طول تقسیم می‌کنند (length normalization).</div>
+    <p class="try"><b>امتحان کنید:</b> top-p را روی ۰٫۵ بگذارید و ۱۰۰ بار نمونه بگیرید؛ کلمه‌های کم‌احتمال حذف می‌شوند. در Beam، عرض را از ۱ به ۳ ببرید و ببینید جمله‌ای با احتمال کل بیشتر از Greedy پیدا می‌شود یا نه.</p>
+  </section>
+
+  <!-- 12. Fine-tuning -->
+  <section id="s12" style="--acc:var(--c12)">
+    <h2>Fine-tuning: تخصصی‌کردن یک مدل</h2>
+    <p class="tip"><b>ساده بگوییم:</b> اول مدل روی داده‌های عمومی و زیاد <b>پیش‌آموزش</b> می‌بیند و زبان را یاد می‌گیرد. بعد روی دادهٔ کم و تخصصی ادامهٔ آموزش می‌دهیم تا در یک حوزه بهتر شود؛ اینجا حوزه «جمله‌های دربارهٔ کتاب» است. اما بیش‌ازحد آموزش‌دادن روی حوزهٔ جدید باعث <b>فراموشی</b> می‌شود: مدل در کار عمومی بدتر می‌شود.</p>
+    <div class="steps"><span class="step">۱. پیش‌آموزش روی همهٔ جمله‌ها</span><span class="arr">←</span><span class="step">۲. Fine-tune روی جمله‌های «کتاب»</span><span class="arr">←</span><span class="step">۳. مقایسهٔ دو loss</span></div>
+    <div class="inputs"><div style="flex:2"><label for="ftLR">نرخ یادگیری Fine-tune: <b id="ftLRV"></b></label><input type="range" id="ftLR" min="0.1" max="3" step="0.1" value="1"></div>
+      <div><label class="chk"><input type="checkbox" id="ftFreeze"><span>Embedding را فریز کن (فقط لایهٔ خروجی آموزش ببیند)</span></label></div></div>
+    <div class="vals"><button class="btn alt" id="ftPre">۱. پیش‌آموزش (۳۰۰ گام)</button><button class="btn" id="ftTune">۲. Fine-tune (۱۰۰ گام)</button><button class="btn alt" id="ftReset">ریست</button></div>
+    <p class="legend" id="ftStats" style="margin-top:8px"></p>
+    <div class="chartbox"><canvas id="ftChart" aria-label="loss روی داده‌های عمومی و حوزه"></canvas></div>
+    <div class="inputs" style="margin-top:14px"><div><label for="ftCtx">کلمهٔ قبلی</label><select id="ftCtx"></select></div></div>
+    <div id="ftTable"></div>
+    <div class="note empty">دیتاست حوزه فقط ۵ جمله است: همهٔ جمله‌هایی که «کتاب» دارند. فریزکردن بخشی از وزن‌ها شبیه ایدهٔ LoRA و Adapter است: فقط بخش کوچکی را آموزش می‌دهیم تا فراموشی کمتر و هزینه پایین‌تر باشد.</div>
+    <p class="try"><b>امتحان کنید:</b> یک بار Fine-tune را با Embedding آزاد و بار دیگر با فریز انجام دهید (بعد از ریست و پیش‌آموزش). کدام loss عمومی کمتر بالا می‌رود؟ کلمهٔ «امروز» را انتخاب کنید و تغییر احتمال «کتاب» را ببینید.</p>
+  </section>
+
+  <!-- 13. RLHF -->
+  <section id="s13" style="--acc:var(--c13)">
+    <h2>RLHF: یادگیری از بازخورد انسان</h2>
+    <p class="tip"><b>ساده بگوییم:</b> مدل پس از پیش‌آموزش فقط می‌داند «چه چیزی محتمل است»، نه «چه چیزی خوب است». در RLHF انسان‌ها پاسخ‌ها را با 👍 و 👎 ارزیابی می‌کنند، یک <b>مدل پاداش</b> از این ارزیابی‌ها یاد می‌گیرد، و مدل اصلی با یادگیری تقویتی طوری تغییر می‌کند که پاداش بگیرد. یک <b>جریمهٔ KL</b> نمی‌گذارد مدل خیلی از رفتار اولش دور شود و فقط دنبال نمره بدود.</p>
+    <div class="steps"><span class="step">پیش‌آموزش</span><span class="arr">←</span><span class="step">SFT (Fine-tune با نمونهٔ خوب)</span><span class="arr">←</span><span class="step">جمع‌آوری ترجیح انسان</span><span class="arr">←</span><span class="step">مدل پاداش</span><span class="arr">←</span><span class="step">RL با جریمهٔ KL</span><span class="arr">←</span><span class="step">دستیار نهایی</span></div>
+    <div class="formula">پاداش نهایی = r(کلمه) − β · ln( π(کلمه) / π₀(کلمه) )</div>
+    <div class="inputs"><div><label for="rlCtx">کلمهٔ قبلی</label><select id="rlCtx"></select></div>
+      <div><label for="rlB">قدرت جریمهٔ KL (β): <b id="rlBV"></b></label><input type="range" id="rlB" min="0" max="2" step="0.1" value="0.3"></div></div>
+    <div id="rlTable"></div>
+    <div class="vals" style="margin-top:10px"><button class="btn" id="rlRun">گام یادگیری تقویتی (×۲۰)</button><button class="btn alt" id="rlReset">ریست</button></div>
+    <p class="legend" id="rlStats" style="margin-top:8px"></p>
+    <div class="note empty">این یک مدل بسیار ساده است: مدل پاداش فقط یک عدد برای هر کلمه است و «سیاست» مدل یک توزیع روی کلمهٔ بعدی. در RLHF واقعی مدل پاداش خودش یک شبکهٔ بزرگ است که از مقایسهٔ جفت‌پاسخ‌ها آموزش می‌بیند و الگوریتم‌هایی مثل PPO یا DPO روی کل پاسخ کار می‌کنند.</div>
+    <p class="try"><b>امتحان کنید:</b> یک کلمهٔ کم‌احتمال را 👍 بدهید. با β=۰ چند بار «گام یادگیری» بزنید: مدل به آن کلمه چسبیده و KL بالا می‌رود. حالا ریست کنید و با β=۲ تکرار کنید.</p>
+  </section>
+
+    <!-- 14. Perplexity -->
+  <section id="s14" style="--acc:var(--c14)">
+    <h2>ارزیابی مدل: Perplexity و هموارسازی</h2>
+    <p class="tip"><b>ساده بگوییم:</b> از کجا بفهمیم یک مدل زبانی خوب است؟ جمله‌ای را به آن می‌دهیم و می‌پرسیم «این جمله برایت چقدر عادی بود؟». <b>Perplexity</b> تقریباً یعنی مدل در هر کلمه بین چند گزینه مردد بود؛ هرچه کمتر، بهتر. مشکل: اگر مدل ترکیبی را هرگز ندیده باشد، احتمالش صفر می‌شود و Perplexity بی‌نهایت. راه‌حل <b>هموارسازی (Smoothing)</b> است: به همه چیز مقدار کوچک k شمارش اضافه می‌کنیم.</p>
+    <div class="formula">PPL = exp( −(1/N) · Σ ln P(wᵢ | زمینه) ) &nbsp;&nbsp; P = (Count + k) / (Count زمینه + k·V)</div>
+    <div class="inputs"><div style="flex:3"><label for="ppText">جمله</label><input type="text" id="ppText" value="او امروز کتاب خرید" autocomplete="off"></div>
+      <div style="flex:2"><label for="ppEx">یا یک نمونه</label><select id="ppEx"></select></div></div>
+    <div class="inputs"><div><label for="ppModel">مدل</label><select id="ppModel"><option value="uni">یونیگرام (بدون زمینه)</option><option value="bi" selected>بایگرام</option><option value="tri">ترایگرام</option></select></div>
+      <div style="flex:2"><label for="ppK">هموارسازی k: <b id="ppKV"></b></label><input type="range" id="ppK" min="0" max="1" step="0.05" value="0"></div></div>
+    <div id="ppOut"></div>
+    <div id="ppCmp"></div>
+    <div class="note empty">هر مدلی روی داده‌ای که دیده بهتر از داده‌ای است که ندیده. اگر Perplexity روی جمله‌های آموزش خیلی کم و روی جمله‌های تازه خیلی زیاد باشد، مدل «حفظ کرده» و تعمیم نداده (overfitting). برای همین همیشه با جمله‌هایی که در آموزش نبوده‌اند ارزیابی می‌کنند.</div>
+    <p class="try"><b>امتحان کنید:</b> نمونهٔ «ترتیب نادرست» را با k=۰ ببینید: Perplexity بی‌نهایت می‌شود. k را کمی بالا ببرید. بعد ترایگرام را با جملهٔ دیده‌شده و جملهٔ تازه مقایسه کنید.</p>
+  </section>
+
+  <!-- 15. BPE -->
+  <section id="s15" style="--acc:var(--c15)">
+    <h2>توکن‌سازی زیرکلمه (BPE)</h2>
+    <p class="tip"><b>ساده بگوییم:</b> مدل‌های واقعی با «کلمه» کار نمی‌کنند، چون کلمه‌های نادر یا غلط‌املایی را نمی‌شناسند. به‌جایش با <b>زیرکلمه</b> کار می‌کنند. الگوریتم BPE از تک‌حرف‌ها شروع می‌کند و در هر گام <b>پرتکرارترین جفت</b> کنار هم را به یک توکن تازه تبدیل می‌کند. تکه‌های پرکاربرد توکن بلند می‌شوند و کلمه‌های ندیده هم به تکه‌های آشنا شکسته می‌شوند.</p>
+    <div class="vals"><button class="btn" id="bpMerge">یک ادغام</button><button class="btn alt" id="bpMerge5">پنج ادغام</button><button class="btn alt" id="bpReset">ریست</button></div>
+    <p class="legend" id="bpStats" style="margin-top:8px"></p>
+    <div class="row2"><div id="bpPairs"></div><div id="bpSeg"></div></div>
+    <div class="inputs" style="margin-top:14px"><div style="flex:2"><label for="bpWord">یک کلمه را با ادغام‌های فعلی توکن‌سازی کنید (کلمهٔ تازه هم بنویسید)</label><input type="text" id="bpWord" value="دانشگاهی" autocomplete="off"></div></div>
+    <div class="chips" id="bpTok"></div>
+    <div class="note empty">در نمایش، نیم‌فاصله با «_» نشان داده شده است. مدل‌های واقعی BPE را روی صدها گیگابایت متن اجرا می‌کنند و ده‌ها هزار توکن می‌سازند؛ اینجا فقط کلمه‌های همین دیتاست هستند.</div>
+    <p class="try"><b>امتحان کنید:</b> چند ادغام انجام دهید و ببینید تعداد کل توکن‌های دیتاست کم می‌شود. بعد «دانشگاهی» (کلمه‌ای که در دیتاست نیست) را توکن‌سازی کنید: به تکه‌های آشنا شکسته می‌شود.</p>
+  </section>
+
+  <!-- 16. Scale -->
+  <section id="s16" style="--acc:var(--c16)">
+    <h2>مقیاس و هزینه: اندازهٔ مدل بزرگ</h2>
+    <p class="tip"><b>ساده بگوییم:</b> تفاوت اصلی «مدل زبانی بزرگ» با مدل‌های این صفحه فقط اندازه است: تعداد وزن‌ها (پارامتر)، حجم داده و محاسبات. با این محاسبه‌گر ببینید اندازهٔ مدل چطور حافظه، هزینه و زمان آموزش را عوض می‌کند. اعداد تقریبی و برای فهم مرتبهٔ بزرگی‌اند.</p>
+    <div class="formula">پارامترها ≈ 12 · L · d² + V · d &nbsp;&nbsp;&nbsp; محاسبهٔ آموزش ≈ 6 · N · T</div>
+    <div class="vals"><span>نمونه‌های آماده:</span><button class="btn alt sm" data-p="768,12,50000,10">کوچک (~۱۲۵ میلیون)</button><button class="btn alt sm" data-p="4096,32,32000,1000">متوسط (~۷ میلیارد)</button><button class="btn alt sm" data-p="8192,80,32000,10000">بزرگ (~۶۵ میلیارد)</button></div>
+    <div class="inputs" style="margin-top:10px">
+      <div><label for="scD">بعد بردار (d)</label><select id="scD"></select></div>
+      <div><label for="scL">تعداد لایه (L): <b id="scLV"></b></label><input type="range" id="scL" min="1" max="96" value="12"></div>
+      <div><label for="scV">اندازهٔ واژگان (V): <b id="scVV"></b></label><input type="range" id="scV" min="1000" max="256000" step="1000" value="50000"></div></div>
+    <div class="inputs"><div><label for="scT">داده‌ی آموزش (توکن)</label><select id="scT"></select></div>
+      <div><label for="scG">تعداد GPU</label><select id="scG"></select></div></div>
+    <div id="scOut"></div>
+    <div class="note empty">فرض‌ها: هر GPU حدود ۲۰۰ ترافلاپ مؤثر، حافظهٔ آموزش با Adam حدود ۱۶ بایت برای هر پارامتر، و قانون Chinchilla (حدود ۲۰ توکن برای هر پارامتر). مدل‌های Mixture-of-Experts پارامتر زیاد دارند ولی در هر توکن فقط بخشی را فعال می‌کنند. در عمل ارتباط بین GPUها هم هزینه است.</div>
+    <p class="try"><b>امتحان کنید:</b> نمونهٔ «بزرگ» را با ۸ GPU بسنجید و بعد با ۴۰۹۶ GPU. حافظهٔ استنتاج با فشرده‌سازی ۴ بیتی چقدر کم می‌شود؟</p>
+  </section>
+
+  <!-- 17. Prompt / context / RAG -->
+  <section id="s17" style="--acc:var(--c17)">
+    <h2>پرامپت، پنجرهٔ زمینه و RAG</h2>
+    <p class="tip"><b>ساده بگوییم:</b> وقتی از یک دستیار هوش مصنوعی می‌پرسید، همهٔ آنچه مدل می‌بیند یک متن بلند است: دستور سیستم، مثال‌ها، سندها و پرسش شما. مدل فقط <b>آخرین N توکن</b> (پنجرهٔ زمینه) را می‌بیند و هر چه قدیمی‌تر باشد از دست می‌رود. برای اینکه مدل به اطلاعات تازه دسترسی داشته باشد، قبل از پرسش، مرتبط‌ترین سندها را <b>بازیابی</b> و به پرامپت اضافه می‌کنیم (RAG).</p>
+    <h3 style="margin:8px 0 4px">۱. پنجرهٔ زمینه</h3>
+    <label for="cxText">متن گفت‌وگو</label><textarea id="cxText" rows="3"></textarea>
+    <div class="inputs" style="margin-top:8px"><div><label for="cxW">اندازهٔ پنجره (توکن): <b id="cxWV"></b></label><input type="range" id="cxW" min="3" max="60" value="16"></div></div>
+    <div class="hrow" id="cxView"></div><p class="legend" id="cxInfo"></p>
+    <h3 style="margin:20px 0 4px">۲. بازیابی (RAG)</h3>
+    <div class="inputs"><div style="flex:2"><label for="cxQ">پرسش</label><input type="text" id="cxQ" value="کتاب فردا" autocomplete="off"></div></div>
+    <div id="cxRag"></div>
+    <div class="formula" id="cxPrompt" style="direction:rtl;text-align:right;white-space:pre-wrap"></div>
+    <div class="note empty">بازیابی اینجا با میانگین بردار Embedding و شباهت کسینوسی انجام می‌شود، همان چیزی که در تب بردار دیدید. در سیستم واقعی مدل جداگانه‌ای متن‌ها را به بردار تبدیل می‌کند و در یک پایگاه برداری جست‌وجو می‌کند. RAG توهم را کم می‌کند، چون مدل می‌تواند به سند ارجاع دهد.</div>
+    <p class="try"><b>امتحان کنید:</b> اندازهٔ پنجره را کم کنید و ببینید کدام بخش خط می‌خورد. پرسش را به «او دیروز مدرسه» تغییر دهید و ببینید کدام جمله‌ها بازیابی می‌شوند.</p>
+    <details class="more" open><summary>موضوع‌های پیشرفته‌ای که این صفحه آموزش نمی‌دهد</summary>
+      <dl><dt>Mixture-of-Experts</dt><dd>چند «متخصص» FFN و یک مسیریاب؛ در هر توکن فقط چند متخصص فعال‌اند.</dd>
+      <dt>Quantization</dt><dd>ذخیرهٔ وزن‌ها با بیت کمتر (مثلاً ۴ بیت) برای حافظه و سرعت.</dd>
+      <dt>Distillation</dt><dd>آموزش مدل کوچک با تقلید از خروجی مدل بزرگ.</dd>
+      <dt>عامل‌ها و ابزارها</dt><dd>مدل خروجی ساختاریافته می‌دهد تا جست‌وجو، ماشین‌حساب یا کد را صدا بزند و نتیجه را در پرامپت ببیند.</dd>
+      <dt>چندوجهی</dt><dd>تصویر و صدا هم به توکن یا بردار تبدیل و کنار متن پردازش می‌شوند.</dd>
+      <dt>ارزیابی و ایمنی</dt><dd>معیارهای استاندارد (Benchmark)، آزمون تیم قرمز و سنجش سوگیری و توهم.</dd></dl></details>
+  </section>
+
+    <!-- 18. Roadmap -->
+  <section id="s18" class="on" style="--acc:var(--c18)">
+    <h2>نقشهٔ کل مسیر: ساخت یک مدل زبانی بزرگ</h2>
+    <p class="tip"><b>ساده بگوییم:</b> ساخت یک LLM یک خط تولید است، نه فقط یک شبکهٔ عصبی. ابتدا داده جمع و تمیز می‌شود، بعد توکن‌ساز و معماری ساخته می‌شود، مدل روی حجم عظیمی متن پیش‌آموزش می‌بیند، سپس برای کار و رفتار مطلوب تنظیم می‌شود، ارزیابی می‌شود و در نهایت سرو می‌شود. <b>روی هر مرحله کلیک کنید</b> تا ببینید چه می‌شود و کجای این صفحه آموزش داده شده است.</p>
+    <div class="flow" id="rmFlow"></div>
+    <div class="note empty" id="rmDetail"></div>
+    <h3 style="margin:22px 0 4px">مسیر آموزشی این صفحه</h3>
+    <p class="lead">نوار بالا چهار فاز دارد. اول مبانی احتمال و مدل‌های شمارشی (چون هر مدل زبانی در اصل یک مدل احتمالاتی است)، بعد از کلمه تا شبکهٔ آموزش‌پذیر، بعد ترنسفورمر، و در پایان ساخت و بهره‌برداری از یک مدل بزرگ. هر تب را به همین ترتیب بروید؛ پایین هر تب دکمهٔ مرحلهٔ بعد هست.</p>
+    <div class="note empty">برای «ساختن» واقعی فقط این صفحه کافی نیست. بعد از این مسیر، یک نوت‌بوک کوتاه مثل nanoGPT در PyTorch بگیرید و مدل کوچکی را خودتان روی یک متن آموزش دهید. تمام مفهوم‌هایی که اینجا دیدید در آن کد وجود دارند.</div>
+  </section>
+
+  <!-- 19. Data -->
+  <section id="s19" style="--acc:var(--c19)">
+    <h2>داده: پاک‌سازی و نشت دادهٔ آزمون</h2>
+    <p class="tip"><b>ساده بگوییم:</b> مدل همان چیزی می‌شود که به آن داده‌ایم. متن خام وب پر از تکرار، اسپم، نویسهٔ عربی به‌جای فارسی و جمله‌های بی‌معناست. هر فیلتر را روشن و خاموش کنید و ببینید چه می‌ماند و احتمال‌های مدل چه می‌شود. نکتهٔ حیاتی: اگر جمله‌های آزمون در دادهٔ آموزش باشند (نشت)، مدل بیش‌ازحد خوب به نظر می‌رسد.</p>
+    <div class="vals"><label class="chk"><input type="checkbox" id="dtNorm" checked>یکسان‌سازی نویسه (ي ك ← ی ک، فاصله‌ها)</label><label class="chk"><input type="checkbox" id="dtJunk" checked>حذف نویز (لاتین، عدد، اسپم)</label><label class="chk"><input type="checkbox" id="dtShort" checked>حذف جمله‌های خیلی کوتاه</label><label class="chk"><input type="checkbox" id="dtDup" checked>حذف تکراری‌ها</label><label class="chk"><input type="checkbox" id="dtLeak" checked>حذف جمله‌های آزمون (decontamination)</label></div>
+    <p class="legend" id="dtStats" style="margin-top:8px"></p>
+    <div class="scroll" style="max-height:340px"><table id="dtTable"></table></div>
+    <div class="inputs" style="margin-top:14px"><div><label for="dtCtx">کلمهٔ قبلی: توزیع کلمهٔ بعدی</label><select id="dtCtx"></select></div></div>
+    <div id="dtDist"></div>
+    <div id="dtPpl"></div>
+    <div class="note empty">جملهٔ آزمون ۱ (<span id="dtT1"></span>) عمداً در متن خام هم هست تا نشت را ببینید. در عمل پاک‌سازی شامل زبان‌شناسی، حذف تقریبی تکراری (MinHash)، فیلتر کیفیت با مدل کوچک و حذف اطلاعات شخصی هم هست.</div>
+    <p class="try"><b>امتحان کنید:</b> «حذف تکراری‌ها» را خاموش کنید و ببینید احتمال «دانشگاه» بعد از «امروز» چقدر باد می‌کند. «حذف جمله‌های آزمون» را خاموش کنید و Perplexity آزمون را ببینید: چرا ناگهان عالی می‌شود؟</p>
+  </section>
+
+  <!-- 20. Training recipe -->
+  <section id="s20" style="--acc:var(--c20)">
+    <h2>دستور آموزش: Adam و زمان‌بندی نرخ یادگیری</h2>
+    <p class="tip"><b>ساده بگوییم:</b> گرادیان فقط می‌گوید به کدام سمت برویم؛ اینکه چطور و با چه گامی برویم «دستور آموزش» است. <b>SGD</b> همه‌جا یک گام ثابت برمی‌دارد. <b>Adam</b> برای هر وزن گام را بر پایهٔ تاریخچهٔ گرادیانش تنظیم می‌کند و معمولاً سریع‌تر و پایدارتر است. <b>زمان‌بندی نرخ یادگیری</b> یعنی در ابتدا آرام شروع کنیم (warmup) و آخر کار گام‌ها را کوچک کنیم (decay). هر دو شبکه از یک وزن اولیه شروع می‌کنند.</p>
+    <div class="formula">SGD: w ← w − η·g &nbsp;&nbsp; Adam: w ← w − η · m̂ / (√v̂ + ε)</div>
+    <div class="inputs">
+      <div><label for="rcLRs">نرخ SGD: <b id="rcLRsV"></b></label><input type="range" id="rcLRs" min="0.1" max="6" step="0.1" value="2"></div>
+      <div><label for="rcLRa">نرخ Adam: <b id="rcLRaV"></b></label><input type="range" id="rcLRa" min="0.005" max="1" step="0.005" value="0.05"></div>
+      <div><label for="rcSched">زمان‌بندی</label><select id="rcSched"><option value="const">ثابت</option><option value="warmcos" selected>warmup و کاهش کسینوسی</option><option value="step">کاهش پله‌ای</option></select></div></div>
+    <div class="inputs"><div><label for="rcWarm">گام‌های warmup: <b id="rcWarmV"></b></label><input type="range" id="rcWarm" min="0" max="100" step="5" value="20"></div>
+      <div><label for="rcT">تعداد گام‌ها</label><select id="rcT"><option>200</option><option selected>400</option><option>800</option></select></div>
+      <div><label class="chk"><input type="checkbox" id="rcClip"><span>Gradient clipping (محدودکردن اندازهٔ گرادیان به ۱)</span></label></div></div>
+    <div class="row2"><div class="chartbox"><canvas id="rcChart" aria-label="loss دو بهینه‌ساز"></canvas></div><div class="chartbox"><canvas id="rcLrChart" aria-label="شکل زمان‌بندی نرخ یادگیری"></canvas></div></div>
+    <div id="rcOut" style="margin-top:12px"></div>
+    <div class="note empty">این همان شبکهٔ کوچک تب آموزش است، ولی با بهینه‌ساز و زمان‌بندی قابل‌انتخاب. در LLMهای واقعی تقریباً همیشه Adam (یا AdamW با weight decay)، warmup چند هزار گامی، کاهش کسینوسی، clipping و دقت ۱۶ بیتی استفاده می‌شود؛ بدون آن‌ها آموزش گاهی واگرا می‌شود.</div>
+    <p class="try"><b>امتحان کنید:</b> نرخ Adam را روی ۱ ببرید: چه می‌شود؟ حالا زمان‌بندی را روی «ثابت» و بعد «warmup و کسینوسی» بگذارید. نرخ SGD را به ۶ برسانید و clipping را روشن کنید.</p>
+  </section>
+
+  <!-- 21. Inference / KV cache -->
+  <section id="s21" style="--acc:var(--c21)">
+    <h2>استنتاج و KV-cache: سرو یک مدل بزرگ</h2>
+    <p class="tip"><b>ساده بگوییم:</b> مدل در هر گام یک کلمه می‌سازد و برای ساختن کلمهٔ بعد باید دوباره به همهٔ کلمه‌های قبلی «توجه» کند. اگر هر بار K و V همهٔ کلمه‌های قبلی را از نو حساب کنیم، کار با مربع طول زیاد می‌شود. راه‌حل: K و V کلمه‌های قبلی را یک بار حساب و <b>ذخیره</b> کنیم (KV-cache). کار محاسباتی کم می‌شود، اما حافظه مصرف می‌شود.</p>
+    <div class="inputs">
+      <div><label for="kvN">تعداد توکن‌های تولیدشده: <b id="kvNV"></b></label><input type="range" id="kvN" min="4" max="200" value="60"></div>
+      <div><label for="kvL">تعداد لایه: <b id="kvLV"></b></label><input type="range" id="kvL" min="1" max="96" value="32"></div>
+      <div><label for="kvD">بعد بردار (d)</label><select id="kvD"></select></div>
+      <div><label for="kvB">تعداد کاربر هم‌زمان: <b id="kvBV"></b></label><input type="range" id="kvB" min="1" max="64" value="8"></div></div>
+    <div class="chartbox"><canvas id="kvChart" aria-label="کار محاسباتی با و بدون KV-cache"></canvas></div>
+    <div id="kvOut" style="margin-top:12px"></div>
+    <div class="note empty">مدل هزینهٔ ساده‌شده است: هر محاسبهٔ K و V برای یک توکن یک «واحد» است. در عمل روش‌هایی مثل Grouped-Query Attention اندازهٔ cache را کم می‌کنند، و برای سرعت بیشتر از batching، فشرده‌سازی (Quantization) و speculative decoding (پیش‌نویس با مدل کوچک و تأیید با مدل بزرگ) استفاده می‌شود.</div>
+    <p class="try"><b>امتحان کنید:</b> تعداد توکن را از ۶۰ به ۲۰۰ ببرید و نسبت کار را ببینید. بعد تعداد کاربران هم‌زمان را بالا ببرید: حافظهٔ cache به کجا می‌رسد؟ این یکی از دلیل‌های محدودیت طول زمینه است.</p>
+  </section>
+
+  <div class="vals" id="pager" style="justify-content:space-between;margin-top:16px"></div>
+  <details class="ds" style="margin-top:18px"><summary>واژه‌نامهٔ ساده</summary>
+    <dl>
+      <dt>توکن</dt><dd>تکه‌ای از متن که مدل با آن کار می‌کند؛ اینجا هر کلمه.</dd>
+      <dt>بردار / Embedding</dt><dd>فهرستی از عددها که معنای یک کلمه را نشان می‌دهد.</dd>
+      <dt>softmax</dt><dd>تبدیل چند امتیاز به احتمال‌هایی که جمعشان ۱۰۰٪ است.</dd>
+      <dt>دما</dt><dd>تنظیمی که softmax را تیزتر یا یکنواخت‌تر می‌کند.</dd>
+      <dt>وزن</dt><dd>عددهای قابل‌یادگیری شبکه که آموزش آن‌ها را تنظیم می‌کند.</dd>
+      <dt>Loss</dt><dd>عددی که می‌گوید حدس مدل چقدر بد بود؛ آموزش آن را کم می‌کند.</dd>
+      <dt>گرادیان</dt><dd>جهتی که اگر وزنی را در آن تکان دهیم، loss سریع‌تر زیاد می‌شود؛ برعکسش را می‌رویم.</dd>
+      <dt>Backpropagation</dt><dd>روشی که گرادیان همهٔ وزن‌ها را از انتها به ابتدا حساب می‌کند.</dd>
+      <dt>توجه (Attention)</dt><dd>وزن‌دادن به کلمه‌های جمله برای ساختن خلاصهٔ مناسب هر کلمه.</dd>
+      <dt>سر (Head)</dt><dd>یک واحد توجه مستقل؛ چند سر چند نگاه متفاوت می‌دهند.</dd>
+      <dt>اتصال باقی‌مانده</dt><dd>جمع‌کردن ورودی یک لایه با خروجی‌اش تا اطلاعات گم نشود.</dd>
+      <dt>LayerNorm</dt><dd>مرتب‌کردن عددهای یک بردار (میانگین ۰، پراکندگی ۱) برای آموزش پایدار.</dd>
+      <dt>FFN</dt><dd>شبکهٔ کوچک دولایه که هر کلمه را جداگانه پردازش می‌کند.</dd>
+    <dt>Greedy</dt><dd>انتخاب همیشگی محتمل‌ترین کلمه؛ سریع اما تکراری.</dd>
+      <dt>Top-k / Top-p</dt><dd>محدودکردن نمونه‌گیری به k کلمهٔ برتر یا به گروهی که احتمالشان روی هم p شود.</dd>
+      <dt>Beam Search</dt><dd>نگه‌داشتن چند مسیر برتر هم‌زمان در ساخت جمله.</dd>
+      <dt>Logit</dt><dd>امتیاز خام هر کلمه پیش از softmax.</dd>
+      <dt>Cross-Entropy</dt><dd>همان loss ما: منفی لگاریتم احتمال کلمهٔ درست.</dd>
+      <dt>Epoch و Batch</dt><dd>Epoch یک دور کامل روی داده است و Batch دسته‌ای کوچک که با هم محاسبه می‌شود.</dd>
+      <dt>پارامتر</dt><dd>همان وزن‌ها؛ مدل‌های بزرگ میلیاردها دارند.</dd>
+      <dt>پیش‌آموزش</dt><dd>آموزش اولیه روی داده‌های عظیم و عمومی.</dd>
+      <dt>Fine-tuning</dt><dd>ادامهٔ آموزش روی دادهٔ کمِ تخصصی.</dd>
+      <dt>فراموشی (Forgetting)</dt><dd>افت توانایی عمومی پس از آموزش بیش‌ازحد روی یک حوزه.</dd>
+      <dt>LoRA</dt><dd>Fine-tune کم‌هزینه با آموزش فقط ماتریس‌های کوچک اضافه.</dd>
+      <dt>SFT</dt><dd>Fine-tune با نمونه‌پاسخ‌های خوبِ نوشته‌شده توسط انسان.</dd>
+      <dt>مدل پاداش</dt><dd>مدلی که از ترجیح انسان‌ها یاد می‌گیرد پاسخ‌ها را نمره بدهد.</dd>
+      <dt>RLHF</dt><dd>یادگیری تقویتی با بازخورد انسان برای هم‌راستاکردن مدل با خواستهٔ ما.</dd>
+      <dt>KL (واگرایی)</dt><dd>فاصلهٔ توزیع فعلی مدل از توزیع اولیه‌اش.</dd>
+      <dt>پنجرهٔ زمینه (Context window)</dt><dd>حداکثر تعداد توکنی که مدل هم‌زمان می‌بیند.</dd>
+      <dt>توهم (Hallucination)</dt><dd>تولید جملهٔ روان اما نادرست؛ چون مدل «محتمل» می‌سازد، نه «درست».</dd>
+      <dt>بیش‌برازش (Overfitting)</dt><dd>حفظ‌کردن داده به‌جای یادگرفتن الگو.</dd>
+    <dt>Perplexity</dt><dd>معیار «سردرگمی» مدل؛ هرچه کمتر بهتر.</dd>
+      <dt>Smoothing</dt><dd>افزودن شمارش کوچک تا ترکیب‌های ندیده احتمال صفر نگیرند.</dd>
+      <dt>BPE / زیرکلمه</dt><dd>توکن‌سازی با ادغام پرتکرارترین جفت‌ها؛ کلمهٔ ناشناخته به تکه‌های آشنا می‌شکند.</dd>
+      <dt>قوانین مقیاس (Scaling laws)</dt><dd>رابطهٔ تقریباً قابل‌پیش‌بینی بین اندازهٔ مدل، داده، محاسبات و خطا.</dd>
+      <dt>FLOPs</dt><dd>تعداد عملیات ممیز شناور؛ واحد سنجش هزینهٔ محاسبه.</dd>
+      <dt>Prompt</dt><dd>متنی که به مدل می‌دهیم؛ دستور، مثال‌ها و پرسش.</dd>
+      <dt>یادگیری درون‌زمینه‌ای</dt><dd>مدل از مثال‌های داخل پرامپت الگو می‌گیرد، بدون تغییر وزن‌ها.</dd>
+      <dt>RAG</dt><dd>بازیابی سندهای مرتبط و افزودن آن‌ها به پرامپت پیش از پاسخ.</dd>
+      <dt>Dropout / Weight decay</dt><dd>روش‌هایی برای کم‌کردن بیش‌برازش در آموزش.</dd>
+      <dt>Adam</dt><dd>نسخهٔ هوشمندتر گرادیان نزولی که برای هر وزن نرخ یادگیری را تطبیق می‌دهد.</dd>
+      <dt>Gradient clipping</dt><dd>محدودکردن اندازهٔ گرادیان برای جلوگیری از آموزش ناپایدار.</dd>
+    </dl></details>
+</main>
+<footer id="own">
+  <p><b>تألیف، طراحی و مالکیت:</b> <span id="ownName">جلال رئیسی</span> (Jalal Raeisi) — کارشناس ارشد هوش مصنوعی و دانشجوی کارشناسی ارشد بیوانفورماتیک</p>
+  <p><a id="ownLink" href="https://www.linkedin.com/in/jalal-raeisi-46870b128" target="_blank" rel="noopener author">پروفایل لینکدین</a> · © <span id="ownYear">۲۰۲۶</span></p>
+  <p>تمام حقوق این اثر (متن، طراحی و کد) برای جلال رئیسی محفوظ است. کپی، بازنشر، تغییر یا استفادهٔ تجاری بدون اجازهٔ کتبی مؤلف ممنوع است.</p>
+  <p class="en">© 2026 Jalal Raeisi. All rights reserved. Unauthorized copying, modification, redistribution or commercial use is prohibited.</p>
+</footer>
+<datalist id="vocab"></datalist>
+
+<script>
+/* ===== Dataset (fixed) ===== */
+const DATA = [
+  "من امروز به دانشگاه رفتم",
+  "او دیروز به مدرسه رفت",
+  "ما فردا به دانشگاه می‌رویم",
+  "من امروز کتاب خواندم",
+  "او دیروز کتاب خرید",
+  "ما فردا کتاب خواهیم خواند",
+  "من به دانشگاه علاقه دارم",
+  "او به مدرسه علاقه دارد",
+  "من امروز به مدرسه رفتم",
+  "ما دیروز به دانشگاه رفتیم",
+  "او فردا کتاب می‌خواند",
+  "من دیروز کتاب خواندم"
+];
+
+/* ===== Helpers ===== */
+const COL = {c1:'#0f8a7e', c2:'#4f46c8', c3:'#c77700', c4:'#d23c5a'};
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const num = (x, d = 2) => fa(x.toFixed(d).replace('.', '٫'));
+const pct = p => num(p * 100, 1) + '٪';
+const norm = s => s.trim().replace(/\s+/g, ' ');
+const tok = s => s.trim().split(/\s+/);
+const $ = id => document.getElementById(id);
+const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+
+/* ===== Build n-gram counts ===== */
+const sents = DATA.map(tok);
+const biNext = {};   // w1 -> {w2: count}
+const triNext = {};  // "w1|w2" -> {w3: count}
+const vocab = [...new Set(sents.flat())].sort((a, b) => a.localeCompare(b, 'fa'));
+sents.forEach(w => {
+  for (let i = 0; i < w.length - 1; i++) {
+    (biNext[w[i]] ??= {})[w[i + 1]] = (biNext[w[i]][w[i + 1]] || 0) + 1;
+    if (i < w.length - 2) {
+      const k = w[i] + '|' + w[i + 1];
+      (triNext[k] ??= {})[w[i + 2]] = (triNext[k][w[i + 2]] || 0) + 1;
+    }
+  }
+});
+
+/* Turn {word: count} into a sorted list with probabilities */
+const toDist = counts => {
+  const total = sum(counts);
+  return Object.entries(counts)
+    .map(([w, c]) => ({ w, c, p: c / total }))
+    .sort((a, b) => b.c - a.c || a.w.localeCompare(b.w, 'fa'));
+};
+
+/* ===== Charts ===== */
+Chart.defaults.font.family = "'Vazirmatn', Tahoma, sans-serif";
+const mkChart = (id, datasets, onPick) => new Chart($(id), {
+  type: 'bar',
+  data: { labels: [], datasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    animation: { duration: 450 },
+    interaction: { mode: 'index', intersect: false },
+    onClick: (e, els, chart) => { if (onPick && els.length) onPick(chart.data.labels[els[0].index]); },
+    onHover: (e, els) => { e.native.target.style.cursor = onPick && els.length ? 'pointer' : 'default'; },
+    scales: { y: { min: 0, max: 1, ticks: { callback: v => fa(Math.round(v * 100)) + '٪' } } },
+    plugins: { legend: { display: datasets.length > 1, labels: { usePointStyle: true } },
+      tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + pct(c.parsed.y) } } }
+  }
+});
+const biChart = mkChart('biChart', [{ label: 'احتمال', data: [], backgroundColor: COL.c1, borderRadius: 6 }], w => pickBi(w));
+const trChart = mkChart('trChart', [{ label: 'احتمال', data: [], backgroundColor: COL.c2, borderRadius: 6 }], w => pickTri(w));
+const tChart = mkChart('tChart', [
+  { label: 'اصلی', data: [], backgroundColor: '#c9d1dc', borderRadius: 6 },
+  { label: 'پس از دما', data: [], backgroundColor: COL.c4, borderRadius: 6 }
+]);
+
+/* Fill a chart with a distribution */
+const setChart = (ch, labels, ...series) => {
+  ch.data.labels = labels;
+  series.forEach((s, i) => ch.data.datasets[i].data = s);
+  ch.update();
+};
+
+/* Draw a probability table into an element */
+const drawTable = (el, d, head) => {
+  el.innerHTML = '<table><tr><th>' + head + '</th><th>تعداد</th><th>احتمال</th></tr>' +
+    d.map(r => `<tr class="flash pick" tabindex="0" role="button" title="کلیک کنید تا انتخاب شود" data-w="${r.w}"><td>${r.w}</td><td class="num">${fa(r.c)}</td>
+      <td class="num"><span class="bar" style="width:${Math.round(r.p * 60)}px"></span>${pct(r.p)}</td></tr>`).join('') + '</table>';
+};
+const empty = (el, msg) => el.innerHTML = '<div class="note empty">' + msg + '</div>';
+
+/* Live formula text: P(next|ctx) = count/total */
+const formulaLine = (ctxLabel, d) => {
+  const total = d.reduce((a, r) => a + r.c, 0);
+  return d.slice(0, 3).map(r => `P(<bdi>${r.w}</bdi> | ${ctxLabel}) = ${r.c}/${total} = ${(r.p).toFixed(3)}`).join('<br>');
+};
+
+/* ===== Click-to-build: the sentence grows as the user picks next words ===== */
+let biPath = ['من'], trPath = ['من', 'امروز'];
+function drawPath(box, path, start) {
+  box.innerHTML = path.length > start
+    ? `<span class="legend">جملهٔ ساخته‌شده:</span> <b>${path.join(' ')}</b>
+       <button class="btn alt sm" data-act="undo">برگشت</button><button class="btn alt sm" data-act="reset">از اول</button>`
+    : '<span class="legend">روی یکی از کلمه‌های پیشنهادی در جدول یا نمودار کلیک کنید تا جمله بسازید.</span>';
+}
+function pickBi(w) { biPath.push(w); $('bi1').value = w; renderBigram(); }
+function pickTri(w) { trPath.push(w); syncTri(); renderTrigram(); }
+function syncTri() { const n = trPath.length; $('tr1').value = trPath[n - 2]; $('tr2').value = trPath[n - 1]; }
+const onPick = (box, fn) => {
+  box.addEventListener('click', e => { const tr = e.target.closest('tr.pick'); if (tr) fn(tr.dataset.w); });
+  box.addEventListener('keydown', e => {
+    const tr = e.target.closest('tr.pick');
+    if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(tr.dataset.w); }
+  });
+};
+$('biPathBox').addEventListener('click', e => {
+  const act = e.target.dataset.act; if (!act) return;
+  if (act === 'undo') biPath.pop(); else biPath = [biPath[0]];
+  $('bi1').value = biPath[biPath.length - 1]; renderBigram();
+});
+$('trPathBox').addEventListener('click', e => {
+  const act = e.target.dataset.act; if (!act) return;
+  if (act === 'undo' && trPath.length > 2) trPath.pop(); else if (act === 'reset') trPath = trPath.slice(0, 2);
+  syncTri(); renderTrigram();
+});
+onPick($('biTable'), pickBi);
+onPick($('trTable'), pickTri);
+
+/* ===== 1. Bigram ===== */
+function renderBigram() {
+  const w = norm($('bi1').value);
+  const counts = biNext[w];
+  drawPath($('biPathBox'), biPath, 1);
+  document.querySelectorAll('#biAll tr[data-w]').forEach(tr => tr.classList.toggle('hit', tr.dataset.w === w));
+  if (!counts) {
+    empty($('biTable'), `برای «${w || '…'}» کلمهٔ بعدی‌ای ثبت نشده: یا این کلمه در دیتاست نیست، یا همیشه آخر جمله آمده است. ${biPath.length > 1 ? 'جمله‌ای که ساختید به اینجا رسید و تمام شد؛ «برگشت» را بزنید.' : 'یکی از کلمه‌های فهرست را امتحان کنید.'}`);
+    $('biFormula').textContent = '—';
+    setChart(biChart, [], []);
+    return;
+  }
+  const d = toDist(counts);
+  drawTable($('biTable'), d, 'کلمهٔ بعدی');
+  $('biFormula').innerHTML = formulaLine(`<bdi>${w}</bdi>`, d) + (d.length > 3 ? '<br>…' : '');
+  setChart(biChart, d.map(r => r.w), d.map(r => r.p));
+}
+
+/* ===== 2. Trigram (with back-off to bigram) ===== */
+function renderTrigram() {
+  const a = norm($('tr1').value), b = norm($('tr2').value);
+  drawPath($('trPathBox'), trPath, 2);
+  const note = $('trNote');
+  document.querySelectorAll('#trAll tr[data-k]').forEach(tr => tr.classList.toggle('hit', tr.dataset.k === a + '|' + b));
+  let counts = triNext[a + '|' + b], ctx = `<bdi>${a}</bdi>, <bdi>${b}</bdi>`, head = 'کلمهٔ سوم';
+  note.innerHTML = '';
+  if (!counts) {
+    if (biNext[b]) {
+      counts = biNext[b]; ctx = `<bdi>${b}</bdi>`;
+      note.innerHTML = `<div class="note">ترایگرام «${a} ${b}» در دیتاست نیست. مدل به <b>بایگرام</b> برمی‌گردد (back-off) و فقط کلمهٔ «${b}» را زمینه می‌گیرد.</div>`;
+    } else {
+      note.innerHTML = '<div class="note">نه ترایگرام و نه بایگرام برای این ورودی پیدا نشد. کلمه‌ها را از فهرست پیشنهادی انتخاب کنید.</div>';
+      $('trTable').innerHTML = ''; $('trFormula').textContent = '—'; setChart(trChart, [], []);
+      return;
+    }
+  }
+  const d = toDist(counts);
+  drawTable($('trTable'), d, head);
+  $('trFormula').innerHTML = formulaLine(ctx, d) + (d.length > 3 ? '<br>…' : '');
+  setChart(trChart, d.map(r => r.w), d.map(r => r.p));
+}
+
+/* ===== 3. Bayes ===== */
+function renderBayes() {
+  const A = $('bA').value, B = $('bB').value, N = sents.length;
+  let nA = 0, nB = 0, nAB = 0;
+  $('bayesChips').innerHTML = DATA.map((s, i) => {
+    const hasA = sents[i].includes(A), hasB = sents[i].includes(B);
+    nA += hasA; nB += hasB; nAB += hasA && hasB;
+    return `<span class="chip ${hasA ? 'a' : ''} ${hasB ? 'b' : ''}">${s}</span>`;
+  }).join('');
+  const pA = nA / N, pB = nB / N, pBA = nA ? nAB / nA : 0;
+  const pAB = pB ? pBA * pA / pB : 0;
+  $('bayesSteps').innerHTML =
+    `P(A) = ${nA}/${N} = ${pA.toFixed(3)}<br>` +
+    `P(B) = ${nB}/${N} = ${pB.toFixed(3)}<br>` +
+    `P(B | A) = ${nAB}/${nA} = ${pBA.toFixed(3)}<br>` +
+    `P(A | B) = ${pBA.toFixed(3)} × ${pA.toFixed(3)} / ${pB.toFixed(3)} = <b>${pAB.toFixed(3)}</b>`;
+  $('bayesCheck').innerHTML = `بررسی مستقیم: از ${fa(nB)} جمله‌ای که «${B}» دارند، ${fa(nAB)} جمله «${A}» هم دارند. یعنی ${fa(nAB)}/${fa(nB)} = ${num(nB ? nAB / nB : 0, 3)}، دقیقاً همان نتیجهٔ بیز (${pct(pAB)}).`;
+}
+
+/* ===== 4. Temperature ===== */
+let tally = {}, tDist = [], tAdj = [];
+const applyTemp = (ps, T) => {
+  const e = ps.map(p => Math.pow(p, 1 / T));
+  const z = e.reduce((a, b) => a + b, 0);
+  return e.map(x => x / z);
+};
+const entropy = ps => -ps.reduce((a, p) => a + (p > 0 ? p * Math.log2(p) : 0), 0);
+
+function renderTemp() {
+  const ctx = $('tCtx').value, T = parseFloat($('tRange').value);
+  const d = toDist(biNext[ctx]);
+  const adj = applyTemp(d.map(r => r.p), T);
+  tDist = d; tAdj = adj;
+  $('tVal').textContent = num(T, 2);
+  $('tHint').textContent = T < 0.7 ? 'دمای پایین: توزیع تیز و قطعی' : T <= 1.3 ? 'دمای متعادل: نزدیک به توزیع اصلی (T=۱ بدون تغییر)' : 'دمای بالا: توزیع یکنواخت و خلاق‌تر';
+  $('tTable').innerHTML = '<table><tr><th>کلمهٔ بعدی</th><th>اصلی</th><th>پس از دما</th></tr>' +
+    d.map((r, i) => `<tr class="flash"><td>${r.w}</td><td class="num">${pct(r.p)}</td>
+      <td class="num"><span class="bar" style="width:${Math.round(adj[i] * 60)}px"></span>${pct(adj[i])}</td></tr>`).join('') + '</table>';
+  $('tEnt').textContent = `آنتروپی: ${num(entropy(d.map(r => r.p)), 2)} بیت ← ${num(entropy(adj), 2)} بیت`;
+  setChart(tChart, d.map(r => r.w), d.map(r => r.p), adj);
+}
+function sampleOnce() {
+  let r = Math.random(), i = 0;
+  for (; i < tAdj.length - 1; i++) { r -= tAdj[i]; if (r < 0) break; }
+  return i;
+}
+function drawTally() {
+  const n = sum(tally);
+  $('tally').innerHTML = n ? `تعداد انتخاب‌ها (${fa(n)} نمونه): ` + tDist.map(r => `${r.w}: ${fa(tally[r.w] || 0)} (${pct((tally[r.w] || 0) / n)})`).join(' | ') : '';
+}
+function doSample(k) {
+  let last = 0;
+  for (let j = 0; j < k; j++) { last = sampleOnce(); const w = tDist[last].w; tally[w] = (tally[w] || 0) + 1; }
+  $('pickOut').innerHTML = k === 1
+    ? `کلمهٔ انتخاب‌شده: <span class="picked">${tDist[last].w}</span>`
+    : '<span class="legend">فراوانی‌های پایین را با احتمال بالا مقایسه کنید.</span>';
+  drawTally();
+}
+
+/* ===== 5. Attention (teaching toy: hand-made vectors, not learned) ===== */
+COL.c5 = '#1f6fb5';
+const FEAT = ['فاعل', 'زمان', 'اسم', 'فعل'];
+const EMB = { 'من': [3,0,0,0], 'او': [3,0,0,0], 'ما': [3,0,0,0],
+  'امروز': [0,3,0,0], 'دیروز': [0,3,0,0], 'فردا': [0,3,0,0],
+  'به': [0,0,1,0], 'دانشگاه': [0,0,3,0], 'مدرسه': [0,0,3,0], 'کتاب': [0,0,3,0], 'علاقه': [0,0,1.5,1.5] };
+const emb = w => EMB[w] || [0,0,0,3];                    // any other word is a verb
+const WQ = [[0,1,0,1], [1,0,0,1], [0,0,1,1], [1,0,1,0]]; // what each feature "looks for"
+let atQ = null;
+
+function attention(si, T, causal) {
+  const toks = sents[si], E = toks.map(emb);
+  const Q = E.map(e => FEAT.map((_, c) => e.reduce((a, v, f) => a + v * WQ[f][c], 0)));
+  const S = Q.map(q => E.map(k => q.reduce((a, v, f) => a + v * k[f], 0) / 2)); // √d = 2
+  const ok = (i, j) => !causal || j <= i;
+  const W = S.map((row, i) => {
+    const m = Math.max(...row.filter((_, j) => ok(i, j)));
+    const ex = row.map((x, j) => ok(i, j) ? Math.exp((x - m) / T) : 0);
+    const z = ex.reduce((a, b) => a + b, 0);
+    return ex.map(x => x / z);
+  });
+  return { toks, E, Q, S, W, ok };
+}
+const pc0 = x => fa(Math.round(x * 100)) + '٪';
+const atChart = mkChart('atChart', [{ label: 'وزن توجه', data: [], backgroundColor: COL.c5, borderRadius: 6 }]);
+
+function renderAttn() {
+  const T = parseFloat($('atT').value), A = attention(+$('atSent').value, T, $('atMask').checked), n = A.toks.length;
+  if (atQ === null || atQ >= n) atQ = n - 1;
+  $('atTVal').textContent = num(T, 2);
+  $('atHeat').innerHTML = '<table><tr><th>کلمه ↓ به این کلمه‌ها نگاه می‌کند ←</th>' + A.toks.map(t => `<th>${t}</th>`).join('') + '</tr>' +
+    A.toks.map((t, i) => `<tr class="${i === atQ ? 'sel' : ''}"><th class="q" tabindex="0" role="button" data-q="${i}">${t}</th>` +
+      A.W[i].map((w, j) => A.ok(i, j)
+        ? `<td style="background:rgba(31,111,181,${(0.06 + w * 0.94).toFixed(2)});color:${w > 0.5 ? '#fff' : 'inherit'}">${pc0(w)}</td>`
+        : '<td class="mk">—</td>').join('') + '</tr>').join('') + '</table>';
+  const i = atQ, w = A.toks[i], idx = A.toks.map((_, j) => j).filter(j => A.ok(i, j));
+  const out = FEAT.map((_, f) => A.W[i].reduce((a, wt, j) => a + wt * A.E[j][f], 0));
+  const top = idx.reduce((b, j) => A.W[i][j] > A.W[i][b] ? j : b, idx[0]);
+  $('atSteps').innerHTML =
+    `<p style="margin:0 0 6px">کلمهٔ انتخاب‌شده: <b style="color:var(--c5)">${w}</b>، با بردار پرسش <bdi dir="ltr">Q = [${A.Q[i].map(v => +v.toFixed(1)).join(', ')}]</bdi></p>
+     <table><tr><th>کلمهٔ مقابل</th><th>امتیاز Q·K/√d</th><th>وزن softmax</th></tr>` +
+    idx.map(j => `<tr class="flash"><td>${A.toks[j]}</td><td class="num">${num(A.S[i][j], 2)}</td>
+      <td class="num"><span class="bar" style="width:${Math.round(A.W[i][j] * 60)}px"></span>${pc0(A.W[i][j])}</td></tr>`).join('') + '</table>' +
+    `<p class="legend" style="margin:8px 0 0">خروجی (جمع وزن‌دار V): ${FEAT.map((f, k) => f + ' ' + num(out[k], 2)).join(' | ')}<br>
+     نتیجه: «${w}» بیشترین توجه را به «${A.toks[top]}» دارد (${pc0(A.W[i][top])}).</p>`;
+  setChart(atChart, A.toks, A.W[i]);
+}
+$('atSent').innerHTML = DATA.map((t, i) => `<option value="${i}">${fa(i + 1)}. ${t}</option>`).join('');
+$('atSent').addEventListener('change', () => { atQ = null; renderAttn(); });
+['atT', 'atMask'].forEach(id => $(id).addEventListener('input', renderAttn));
+const pickQ = e => { const th = e.target.closest('th.q'); if (th) { atQ = +th.dataset.q; renderAttn(); } };
+$('atHeat').addEventListener('click', pickQ);
+$('atHeat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickQ(e); } });
+
+/* ===== 6. Embedding + positional encoding ===== */
+COL.c6 = '#b0409b';
+const jit = (w, k) => { let h = 0; for (const ch of w) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ((h >> (k * 5)) & 31) / 31 * 0.8 - 0.4; };
+const embJ = w => emb(w).map((x, k) => +(x + jit(w, k)).toFixed(1));   // hand-made + small fixed offset
+const posEnc = pos => [Math.sin(pos), Math.cos(pos), Math.sin(pos / Math.sqrt(10)), Math.cos(pos / Math.sqrt(10))].map(x => +x.toFixed(2));
+const cosine = (a, b) => { const d = a.reduce((s, v, i) => s + v * b[i], 0); return d / (Math.hypot(...a) * Math.hypot(...b) || 1); };
+const vb = v => '<span class="vb">' + v.map(x => `<i class="${x < 0 ? 'neg' : ''}" style="height:${Math.max(2, Math.min(30, Math.abs(x) * 10))}px"></i>`).join('') + '</span>' +
+  `<span class="mono">[${v.map(x => fa(String(x).replace('.', '٫'))).join('، ')}]</span>`;
+
+function renderEmb() {
+  const toks = norm($('emText').value).split(' ').filter(Boolean);
+  $('emTable').innerHTML = '<tr><th>کلمه</th><th>شناسه (ID)</th><th>Embedding</th><th>موقعیت (PE)</th><th>ورودی مدل = جمع</th></tr>' +
+    toks.map((t, pos) => {
+      const id = vocab.indexOf(t) + 1, e = id ? embJ(t) : [0, 0, 0, 0], pe = posEnc(pos);
+      return `<tr class="flash"><td>${id ? t : '&lt;UNK&gt;'}</td><td class="num">${fa(id)}</td><td>${vb(e)}</td><td>${vb(pe)}</td><td>${vb(e.map((x, k) => +(x + pe[k]).toFixed(1)))}</td></tr>`;
+    }).join('');
+  const A = $('emA').value, B = $('emB').value, c = cosine(embJ(A), embJ(B));
+  $('emSim').innerHTML = `cos(<bdi>${A}</bdi>, <bdi>${B}</bdi>) = A·B / (|A|·|B|) = <b>${c.toFixed(2)}</b>`;
+  const near = vocab.filter(w => w !== A).map(w => [w, cosine(embJ(A), embJ(w))]).sort((x, y) => y[1] - x[1]).slice(0, 4);
+  $('emNear').innerHTML = `${c > 0.8 ? 'بسیار نزدیک' : c > 0.4 ? 'نسبتاً نزدیک' : 'دور از هم'}. نزدیک‌ترین کلمه‌ها به «${A}»: ` + near.map(([w, v]) => `${w} (${num(v, 2)})`).join('، ');
+}
+
+/* ===== 7. LSTM (hand-made gates) ===== */
+COL.c7 = '#8a6d1c';
+const sig = x => 1 / (1 + Math.exp(-x));
+function lstmRun(si) {
+  let c = [0, 0, 0, 0];
+  return sents[si].map(t => {
+    const e = emb(t), f = e.map(x => sig(3 - 2 * x)), i = e.map(x => sig(2 * x - 3)), g = e.map(x => Math.tanh(x / 1.5));
+    const cn = c.map((v, k) => f[k] * v + i[k] * g[k]), o = cn.map(v => sig(3 * v - 1.5)), h = cn.map((v, k) => o[k] * Math.tanh(v));
+    const st = { t, e, f, i, g, o, cPrev: c, c: cn, h }; c = cn; return st;
+  });
+}
+let lsStep = 0;
+function renderLstm() {
+  const R = lstmRun(+$('lsSent').value); lsStep = Math.min(lsStep, R.length - 1);
+  const s = R[lsStep];
+  $('lsTok').innerHTML = R.map((r, i) => `<button class="blk ${i === lsStep ? 'on' : ''}" data-i="${i}">${r.t}</button>`).join('');
+  const cell = v => `<td class="num"><span class="bar" style="width:${Math.round(Math.abs(v) * 40)}px"></span>${num(v, 2)}</td>`;
+  $('lsTable').innerHTML = '<tr><th>ویژگی</th><th>ورودی x</th><th>فراموشی f</th><th>ورودی i</th><th>کاندید g</th><th>خروجی o</th><th>حافظهٔ قبلی</th><th>حافظهٔ جدید c</th><th>خروجی h</th></tr>' +
+    FEAT.map((f, k) => `<tr class="flash"><td>${f}</td><td class="num">${num(s.e[k], 1)}</td>${[s.f, s.i, s.g, s.o, s.cPrev, s.c, s.h].map(v => cell(v[k])).join('')}</tr>`).join('');
+  const keep = FEAT.filter((_, k) => s.cPrev[k] > 0.3 && s.f[k] > 0.6), over = FEAT.filter((_, k) => s.e[k] > 1.4);
+  $('lsMsg').innerHTML = `کلمهٔ «<b>${s.t}</b>» خوانده شد. ` +
+    (keep.length ? `دروازهٔ فراموشی حافظهٔ «${keep.join('، ')}» را نگه داشت. ` : 'حافظهٔ قبلی هنوز چیزی برای نگه‌داشتن ندارد. ') +
+    (over.length ? `دروازهٔ ورودی حافظهٔ «${over.join('، ')}» را با این کلمه بازنویسی کرد.` : '');
+}
+
+/* ===== 8. Transformer structure + generation loop ===== */
+COL.c8 = '#3d4a5c';
+const TFB = {
+  tok: ['توکن‌سازی', 'متن را به تکه‌های کوچک (توکن) می‌شکند و به هر تکه یک شناسهٔ عددی می‌دهد.', 's6'],
+  emb: ['Embedding', 'هر شناسه را به یک بردار تبدیل می‌کند. کلمه‌های هم‌نقش بردارهای نزدیک دارند.', 's6'],
+  pe: ['کدگذاری موقعیت', 'توجه ترتیب کلمه‌ها را نمی‌داند. پس به بردار هر کلمه عددهایی از جایگاهش اضافه می‌کنیم.', 's6'],
+  enc_sa: ['خودتوجهی دوطرفه', 'هر کلمه همهٔ کلمه‌های جمله را، قبل و بعد از خودش، می‌بیند. در عمل چند «سر» (Multi-Head) موازی دارد که هرکدام به الگوی متفاوتی توجه می‌کنند.', 's5'],
+  dec_sa: ['خودتوجهی ماسک‌شده', 'هر کلمه فقط کلمه‌های قبلی را می‌بیند تا هنگام تولید، آینده را تقلب نکند (همان ماسک علّی).', 's5'],
+  cross: ['توجه متقابل', 'Decoder از خروجی Encoder (مثلاً جملهٔ مبدأ ترجمه) می‌پرسد. پرسش Q از Decoder می‌آید و K و V از Encoder.', 's5'],
+  norm: ['Add & Norm', 'ورودی بلوک را به خروجی‌اش اضافه می‌کند (اتصال باقی‌مانده) و عددها را نرمال می‌کند. آموزش شبکه‌های عمیق را پایدار می‌کند.', 's9'],
+  ffn: ['شبکهٔ پیش‌خور (FFN)', 'هر کلمه جداگانه از یک شبکهٔ کوچک دولایه می‌گذرد تا اطلاعاتی که توجه جمع کرده پردازش شود.', 's9'],
+  lin: ['Linear و Softmax', 'بردار نهایی را به یک امتیاز برای هر کلمهٔ واژگان تبدیل می‌کند و با softmax و دما به احتمال می‌رسد. سپس کلمهٔ بعدی نمونه‌گیری می‌شود.', 's4'],
+  cls: ['سر پیش‌بینی', 'در BERT برای حدس کلمهٔ پنهان‌شده یا طبقه‌بندی متن به کار می‌رود.', null]
+};
+const TFM = {
+  dec: 'فقط Decoder: کلمهٔ بعدی را از روی کلمه‌های قبلی پیش‌بینی می‌کند. بیشتر مدل‌های زبانی مولد امروزی (مثل GPT و Llama) این‌طورند.',
+  ed: 'Encoder و Decoder: Encoder جملهٔ ورودی را می‌فهمد و Decoder از طریق توجه متقابل جملهٔ خروجی را می‌سازد. مناسب ترجمه و خلاصه‌سازی (مثل T5).',
+  enc: 'فقط Encoder: کل جمله را دوطرفه می‌بیند و برای فهمیدن متن به کار می‌رود، نه تولید آن (مثل BERT).'
+};
+let tfMode = 'dec', tfSel = 'dec_sa';
+function renderTF() {
+  const n = +$('tfN').value;
+  const stack = (title, keys, rep) => `<div class="stack"><h3>${title}${rep ? ' ×' + fa(n) : ''}</h3>` +
+    keys.map(k => `<button class="blk ${k === tfSel ? 'on' : ''}" data-k="${k}">${TFB[k][0]}</button>`).join('') + '</div>';
+  const parts = [stack('ورودی', ['tok', 'emb', 'pe'])];
+  if (tfMode !== 'dec') parts.push(stack('Encoder', ['enc_sa', 'norm', 'ffn'], 1));
+  if (tfMode !== 'enc') parts.push(stack('Decoder', tfMode === 'ed' ? ['dec_sa', 'cross', 'norm', 'ffn'] : ['dec_sa', 'norm', 'ffn'], 1));
+  parts.push(stack('خروجی', [tfMode === 'enc' ? 'cls' : 'lin']));
+  if (!(tfSel in TFB) || (tfMode === 'dec' && ['enc_sa', 'cross', 'cls'].includes(tfSel)) || (tfMode === 'enc' && ['dec_sa', 'cross', 'lin'].includes(tfSel)) || (tfMode === 'ed' && tfSel === 'cls')) tfSel = 'emb';
+  $('tfFlow').innerHTML = parts.join('<span class="arr">←</span>');
+  document.querySelectorAll('#tfFlow .blk').forEach(b => b.classList.toggle('on', b.dataset.k === tfSel));
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === tfMode));
+  $('tfMode').textContent = TFM[tfMode];
+  const [t, d, tab] = TFB[tfSel];
+  $('tfDetail').innerHTML = `<b>${t}:</b> ${d}` + (tab ? ` <button class="btn alt sm" data-go="${tab}">دیدن در تب مربوطه</button>` : '');
+}
+let genPath = [], genLast = null;
+function renderGen() {
+  $('gnTV').textContent = num(parseFloat($('gnT').value), 2);
+  $('gnSent').innerHTML = '<b>' + genPath.join(' ') + '</b>' + (genPath.length > 2 ? (DATA.includes(genPath.join(' ')) ? ' <span class="legend">این جمله عیناً در دیتاست بود.</span>' : ' <span class="legend">این جمله در دیتاست نبود: مدل آن را از قطعه‌ها ساخته. ممکن است روان باشد ولی نادرست (توهم).</span>') : '');
+  const g = genLast;
+  $('gnLast').innerHTML = !g ? '' : g.end ? '<div class="note empty">این کلمه در دیتاست آخر جمله بوده و کلمهٔ بعدی‌ای ندارد؛ جمله تمام شد.</div>' :
+    `<p class="legend">زمینه: ${g.src}، دما ${num(g.T, 2)}. کلمهٔ انتخاب‌شده: <b>${g.d[g.k].w}</b></p><table><tr><th>کلمه</th><th>احتمال اصلی</th><th>پس از دما</th></tr>` +
+    g.d.map((r, i) => `<tr class="${i === g.k ? 'hit' : ''}"><td>${r.w}${i === g.k ? ' ✓' : ''}</td><td class="num">${pct(r.p)}</td><td class="num">${pct(g.adj[i])}</td></tr>`).join('') + '</table>';
+}
+function genStep() {
+  const T = parseFloat($('gnT').value), n = genPath.length, a = genPath[n - 2], b = genPath[n - 1];
+  let counts = n > 1 ? triNext[a + '|' + b] : null, src = 'ترایگرام';
+  if (!counts) { counts = biNext[b]; src = n > 1 ? 'بایگرام (برگشت از ترایگرام)' : 'بایگرام'; }
+  if (!counts) { genLast = { end: true }; renderGen(); return false; }
+  const d = toDist(counts), adj = applyTemp(d.map(r => r.p), T);
+  let r = Math.random(), k = 0;
+  for (; k < adj.length - 1; k++) { r -= adj[k]; if (r < 0) break; }
+  genPath.push(d[k].w); genLast = { src, d, adj, k, T }; renderGen(); return true;
+}
+const genReset = () => { genPath = [$('gnStart').value]; genLast = null; renderGen(); };
+const goTab = t => { document.querySelector(`nav button[data-tab="${t}"]`).click(); window.scrollTo(0, 0); };
+
+/* wiring for tabs 6, 7, 8 */
+const wordOpts = vocab.map(w => `<option>${w}</option>`).join('');
+$('emA').innerHTML = wordOpts; $('emB').innerHTML = wordOpts; $('emA').value = 'من'; $('emB').value = 'او';
+$('emText').addEventListener('input', renderEmb);
+['emA', 'emB'].forEach(id => $(id).addEventListener('change', renderEmb));
+$('lsSent').innerHTML = DATA.map((t, i) => `<option value="${i}">${fa(i + 1)}. ${t}</option>`).join('');
+$('lsSent').addEventListener('change', () => { lsStep = 0; renderLstm(); });
+$('lsNext').addEventListener('click', () => { lsStep = Math.min(lsStep + 1, sents[+$('lsSent').value].length - 1); renderLstm(); });
+$('lsPrev').addEventListener('click', () => { lsStep = Math.max(lsStep - 1, 0); renderLstm(); });
+$('lsReset').addEventListener('click', () => { lsStep = 0; renderLstm(); });
+$('lsTok').addEventListener('click', e => { if (e.target.dataset.i) { lsStep = +e.target.dataset.i; renderLstm(); } });
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { tfMode = b.dataset.mode; renderTF(); }));
+$('tfN').addEventListener('input', renderTF);
+$('tfFlow').addEventListener('click', e => { if (e.target.dataset.k) { tfSel = e.target.dataset.k; renderTF(); } });
+$('tfDetail').addEventListener('click', e => { if (e.target.dataset.go) goTab(e.target.dataset.go); });
+$('gnStart').innerHTML = Object.keys(biNext).sort((a, b) => a.localeCompare(b, 'fa')).map(w => `<option>${w}</option>`).join('');
+$('gnStart').value = 'من';
+$('gnStart').addEventListener('change', genReset);
+$('gnT').addEventListener('input', renderGen);
+$('gnStep').addEventListener('click', genStep);
+$('gnAll').addEventListener('click', () => { for (let i = 0; i < 12 && genStep(); i++); });
+$('gnReset').addEventListener('click', genReset);
+genPath = ['من'];
+
+/* ===== 9. Transformer block: multi-head, Add&Norm, FFN ===== */
+const mul32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rg = mul32(7);
+const W1 = Array.from({ length: 4 }, () => Array.from({ length: 8 }, () => +(rg() * 2 - 1).toFixed(2)));
+const W2 = Array.from({ length: 8 }, () => Array.from({ length: 4 }, () => +(rg() - 0.5).toFixed(2)));
+const HEADS = ['سر ۱: نقش دستوری', 'سر ۲: کلمهٔ قبلی', 'سر ۳: خود کلمه'];
+const r1 = v => v.map(x => +x.toFixed(1));
+const layerNorm = v => { const m = v.reduce((a, b) => a + b, 0) / v.length, sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length + 1e-5); return v.map(x => (x - m) / sd); };
+let bkQ = null;
+function headWeights(h, q, A) {
+  const sc = Array.from({ length: q + 1 }, (_, j) => h === 0 ? A.S[q][j] : h === 1 ? -Math.abs(q - 1 - j) * 1.5 : (j === q ? 3 : 0));
+  const m = Math.max(...sc), ex = sc.map(x => Math.exp(x - m)), z = ex.reduce((a, b) => a + b, 0);
+  return ex.map(x => x / z);
+}
+function renderBlock() {
+  const si = +$('bkSent').value, toks = sents[si], n = toks.length;
+  if (bkQ === null || bkQ >= n) bkQ = n - 1;
+  const q = bkQ, A = attention(si, 1, true), on = [0, 1, 2].filter(h => $('bkH' + h).checked);
+  $('bkTok').innerHTML = toks.map((t, i) => `<button class="blk ${i === q ? 'on' : ''}" data-i="${i}">${t}</button>`).join('');
+  const x = emb(toks[q]), HW = [0, 1, 2].map(h => headWeights(h, q, A));
+  const HO = HW.map(w => FEAT.map((_, k) => w.reduce((a, wt, j) => a + wt * emb(toks[j])[k], 0)));
+  const att = FEAT.map((_, k) => on.length ? on.reduce((a, h) => a + HO[h][k], 0) / on.length : 0);
+  const y1 = x.map((v, k) => v + att[k]), n1 = layerNorm(y1);
+  const hid = W1[0].map((_, j) => Math.max(0, n1.reduce((a, v, k) => a + v * W1[k][j], 0)));
+  const ff = FEAT.map((_, k) => hid.reduce((a, hv, j) => a + hv * W2[j][k], 0));
+  const y2 = n1.map((v, k) => v + ff[k]), out = layerNorm(y2);
+  const st = (title, body, note) => `<div class="stage"><b>${title}</b><div>${body}</div><p>${note}</p></div>`;
+  const heads = HW.map((w, h) => `<div style="opacity:${on.includes(h) ? 1 : .35}"><span class="legend">${HEADS[h]}${on.includes(h) ? '' : ' (خاموش)'}</span><div class="hrow">` +
+    w.map((wt, j) => `<span class="hc" style="background:rgba(109,76,159,${(0.06 + wt * 0.94).toFixed(2)});color:${wt > .5 ? '#fff' : 'inherit'}">${toks[j]} ${pc0(wt)}</span>`).join('') + '</div></div>').join('');
+  $('bkOut').innerHTML =
+    st('۱. ورودی: بردار «' + toks[q] + '»', vb(r1(x)), 'همان بردار Embedding کلمه.') +
+    st('۲. توجه چندسر', heads + '<div style="margin-top:8px">میانگین خروجی سرها: ' + vb(r1(att)) + '</div>', 'هر سر به کلمه‌های قبلی نگاه متفاوتی دارد و نتیجه‌ها ترکیب می‌شوند.') +
+    st('۳. Add &amp; Norm', 'جمع: ' + vb(r1(y1)) + ' ← نرمال: ' + vb(r1(n1)), 'ورودی را به خروجی توجه اضافه می‌کنیم تا اطلاعات اصلی گم نشود، بعد عددها را به میانگین ۰ و پراکندگی ۱ می‌بریم.') +
+    st('۴. FFN (۴ ← ۸ ← ۴ نورون)', 'نورون‌های میانی پس از ReLU: ' + vb(r1(hid)) + ' ← خروجی: ' + vb(r1(ff)), 'نورون‌هایی که منفی شدند صفر می‌شوند (ReLU). پس هر کلمه فقط بخشی از نورون‌ها را فعال می‌کند.') +
+    st('۵. Add &amp; Norm دوم = خروجی بلوک', vb(r1(out)), 'این بردار ورودی بلوک بعدی است. در ترنسفورمر واقعی این کار N بار تکرار می‌شود.');
+}
+
+/* ===== 10. Training a tiny network (real SGD) ===== */
+COL.c10 = '#2e7d32';
+const wid = w => vocab.indexOf(w), VN = vocab.length, DIM = 6;
+const pairs = [];
+sents.forEach(w => { for (let i = 0; i < w.length - 1; i++) pairs.push([wid(w[i]), wid(w[i + 1])]); });
+const bound = -pairs.reduce((a, [x, y]) => a + Math.log(biNext[vocab[x]][vocab[y]] / sum(biNext[vocab[x]])), 0) / pairs.length;
+let net, ntLoss, ntLab, ntN, ntRunning = false;
+function netProbs(x) {
+  const e = net.E[x], z = net.b.map((b, v) => b + e.reduce((a, ev, k) => a + ev * net.W[k][v], 0));
+  const m = Math.max(...z), ex = z.map(t => Math.exp(t - m)), s = ex.reduce((a, b) => a + b, 0);
+  return ex.map(t => t / s);
+}
+const lossNow = () => -pairs.reduce((a, [x, y]) => a + Math.log(netProbs(x)[y]), 0) / pairs.length;
+function initNet() {
+  const r = mul32(42);
+  net = { E: vocab.map(() => Array.from({ length: DIM }, () => (r() - .5) * .6)), W: Array.from({ length: DIM }, () => Array.from({ length: VN }, () => (r() - .5) * .6)), b: Array(VN).fill(0) };
+  ntN = 0; ntLoss = [lossNow()]; ntLab = [0];
+}
+function trainStep(lr) {
+  const gE = net.E.map(r => r.map(() => 0)), gW = net.W.map(r => r.map(() => 0)), gb = Array(VN).fill(0);
+  pairs.forEach(([x, y]) => {                       // forward + backward for each pair
+    const p = netProbs(x), d = p.slice(), e = net.E[x]; d[y] -= 1;
+    for (let v = 0; v < VN; v++) { gb[v] += d[v]; for (let k = 0; k < DIM; k++) { gW[k][v] += e[k] * d[v]; gE[x][k] += net.W[k][v] * d[v]; } }
+  });
+  const N = pairs.length;                           // update: w ← w − η·grad
+  for (let k = 0; k < DIM; k++) for (let v = 0; v < VN; v++) net.W[k][v] -= lr * gW[k][v] / N;
+  for (let v = 0; v < VN; v++) net.b[v] -= lr * gb[v] / N;
+  net.E.forEach((r, x) => r.forEach((_, k) => r[k] -= lr * gE[x][k] / N));
+  ntN++;
+}
+const ntChart = new Chart($('ntChart'), { type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Loss', data: [], borderColor: COL.c10, backgroundColor: COL.c10, pointRadius: 0, tension: .2 },
+    { label: 'حد پایین (آنتروپی دیتاست)', data: [], borderColor: '#98a2b3', borderDash: [6, 4], pointRadius: 0 }] },
+  options: { responsive: true, maintainAspectRatio: false, animation: false,
+    scales: { y: { min: 0, title: { display: true, text: 'Loss' } }, x: { title: { display: true, text: 'گام آموزش' }, ticks: { maxTicksLimit: 8 } } },
+    plugins: { legend: { labels: { usePointStyle: true } } } } });
+function renderTrain() {
+  $('ntLRV').textContent = num(parseFloat($('ntLR').value), 1);
+  ntChart.data.labels = ntLab.map(fa);
+  ntChart.data.datasets[0].data = ntLoss; ntChart.data.datasets[1].data = ntLab.map(() => bound);
+  ntChart.update('none');
+  $('ntStats').textContent = `گام ${fa(ntN)} | Loss: ${num(ntLoss[ntLoss.length - 1], 3)} | حد پایین: ${num(bound, 3)} | حدس تصادفی (ln ${fa(VN)}): ${num(Math.log(VN), 2)}`;
+  const c = $('ntCtx').value, d = toDist(biNext[c]), p = netProbs(wid(c));
+  $('ntTable').innerHTML = '<table><tr><th>کلمهٔ بعدی</th><th>احتمال واقعی دیتاست</th><th>احتمال شبکه</th><th>گرادیان (شبکه − واقعی)</th></tr>' +
+    d.map(r => { const q = p[wid(r.w)], g = q - r.p;
+      return `<tr><td>${r.w}</td><td class="num">${pct(r.p)}</td><td class="num"><span class="bar" style="width:${Math.round(q * 60)}px"></span>${pct(q)}</td><td class="num" style="color:${g > 0 ? '#c0392b' : '#1f6fb5'}">${g > 0 ? '+' : ''}${num(g, 3)}</td></tr>`; }).join('') + '</table>';
+}
+function setRun(b) { ntRunning = b; $('ntRun').textContent = b ? 'توقف' : 'شروع آموزش'; }
+function ntLoop() {
+  if (!ntRunning) return;
+  if (!$('s10').classList.contains('on') || ntN >= 3000) { setRun(false); return; }
+  for (let i = 0; i < 10; i++) trainStep(parseFloat($('ntLR').value));
+  ntLoss.push(lossNow()); ntLab.push(ntN); renderTrain(); requestAnimationFrame(ntLoop);
+}
+
+/* wiring for tabs 9, 10 and the pager */
+$('bkSent').innerHTML = DATA.map((t, i) => `<option value="${i}">${fa(i + 1)}. ${t}</option>`).join('');
+$('bkSent').addEventListener('change', () => { bkQ = null; renderBlock(); });
+['bkH0', 'bkH1', 'bkH2'].forEach(id => $(id).addEventListener('input', renderBlock));
+$('bkTok').addEventListener('click', e => { if (e.target.dataset.i) { bkQ = +e.target.dataset.i; renderBlock(); } });
+$('ntCtx').innerHTML = Object.keys(biNext).sort((a, b) => a.localeCompare(b, 'fa')).map(w => `<option>${w}</option>`).join('');
+$('ntCtx').value = 'به';
+initNet();
+$('ntCtx').addEventListener('change', renderTrain);
+$('ntLR').addEventListener('input', renderTrain);
+$('ntRun').addEventListener('click', () => { if (ntRunning) setRun(false); else { setRun(true); requestAnimationFrame(ntLoop); } });
+$('ntStep').addEventListener('click', () => { trainStep(parseFloat($('ntLR').value)); ntLoss.push(lossNow()); ntLab.push(ntN); renderTrain(); });
+$('ntReset').addEventListener('click', () => { setRun(false); initNet(); renderTrain(); });
+const ORDER = ['s18', 's3', 's1', 's2', 's14', 's19', 's4', 's15', 's6', 's10', 's20', 's7', 's5', 's9', 's8', 's16', 's21', 's11', 's12', 's13', 's17'];
+function drawPager(t) {
+  const i = ORDER.indexOf(t), nm = k => document.querySelector(`nav button[data-tab="${k}"]`).textContent;
+  $('pager').innerHTML = (i > 0 ? `<button class="btn alt" data-go="${ORDER[i - 1]}">‹ ${nm(ORDER[i - 1])}</button>` : '<span></span>') +
+    (i < ORDER.length - 1 ? `<button class="btn" data-go="${ORDER[i + 1]}">مرحلهٔ بعد: ${nm(ORDER[i + 1])} ›</button>` : '<span class="legend">پایان مسیر. حالا می‌توانید به هر تب برگردید و دوباره آزمایش کنید.</span>');
+}
+$('pager').addEventListener('click', e => { if (e.target.dataset.go) goTab(e.target.dataset.go); });
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => drawPager(b.dataset.tab)));
+drawPager('s18');
+
+/* ===== 11. Decoding strategies ===== */
+COL.c11 = '#0b7285';
+function decDist() {
+  const ctx = $('dcCtx').value, T = parseFloat($('dcT').value), K = +$('dcK').value, P = parseFloat($('dcP').value);
+  const d = toDist(biNext[ctx]), q = applyTemp(d.map(r => r.p), T);
+  const order = q.map((_, i) => i).sort((a, b) => q[b] - q[a]);
+  const keepK = new Set(order.slice(0, K));
+  const norm1 = a => { const z = a.reduce((x, y) => x + y, 0); return a.map(v => v / z); };
+  const qk = norm1(q.map((p, i) => keepK.has(i) ? p : 0));
+  let cum = 0; const keepP = new Set();
+  for (const i of order) { if (!keepK.has(i)) continue; keepP.add(i); cum += qk[i]; if (cum >= P - 1e-9) break; }
+  return { d, q, keepK, keepP, f: norm1(qk.map((p, i) => keepP.has(i) ? p : 0)) };
+}
+let dcTally = {};
+function renderDec() {
+  $('dcTV').textContent = num(parseFloat($('dcT').value), 2); $('dcKV').textContent = fa($('dcK').value); $('dcPV').textContent = num(parseFloat($('dcP').value), 2);
+  const D_ = decDist(), mk = b => b ? '✓' : '✗';
+  $('dcTable').innerHTML = '<table><tr><th>کلمه</th><th>اصلی</th><th>پس از دما</th><th>Top-k</th><th>Top-p</th><th>نهایی</th></tr>' +
+    D_.d.map((r, i) => `<tr class="flash ${D_.f[i] > 0 ? '' : ''}"><td>${r.w}</td><td class="num">${pct(r.p)}</td><td class="num">${pct(D_.q[i])}</td><td>${mk(D_.keepK.has(i))}</td><td>${mk(D_.keepP.has(i))}</td>
+      <td class="num"><span class="bar" style="width:${Math.round(D_.f[i] * 60)}px"></span>${pct(D_.f[i])}</td></tr>`).join('') + '</table>';
+  setChart(dcChart, D_.d.map(r => r.w), D_.d.map(r => r.p), D_.f);
+}
+function decSample(k) {
+  const D_ = decDist(); let last = 0;
+  for (let j = 0; j < k; j++) { let r = Math.random(), i = 0; for (; i < D_.f.length - 1; i++) { r -= D_.f[i]; if (r < 0) break; } last = i; dcTally[D_.d[i].w] = (dcTally[D_.d[i].w] || 0) + 1; }
+  $('dcPick').innerHTML = k === 1 ? `انتخاب: <span class="picked">${D_.d[last].w}</span>` : '';
+  const n = sum(dcTally); $('dcTally').textContent = `فراوانی ${fa(n)} نمونه: ` + D_.d.map(r => `${r.w} ${pct((dcTally[r.w] || 0) / n)}`).join(' | ');
+}
+const nextCounts = path => { const n = path.length; return (n > 1 && triNext[path[n - 2] + '|' + path[n - 1]]) || biNext[path[n - 1]] || null; };
+function beamSearch(start, B, L) {
+  let beams = [{ path: [start], lp: 0, done: false }]; const hist = [beams];
+  for (let t = 0; t < L; t++) {
+    const cand = [];
+    beams.forEach(b => {
+      if (b.done) { cand.push(b); return; }
+      const c = nextCounts(b.path);
+      if (!c) { cand.push({ ...b, done: true }); return; }
+      toDist(c).forEach(r => cand.push({ path: [...b.path, r.w], lp: b.lp + Math.log(r.p), done: false }));
+    });
+    cand.sort((a, b) => b.lp - a.lp); beams = cand.slice(0, B); hist.push(beams);
+    if (beams.every(b => b.done)) break;
+  }
+  return hist;
+}
+function renderBeam() {
+  const B = +$('bmW').value, L = +$('bmL').value; $('bmWV').textContent = fa(B); $('bmLV').textContent = fa(L);
+  const h = beamSearch($('bmStart').value, B, L), last = h[h.length - 1], g = beamSearch($('bmStart').value, 1, L), gl = g[g.length - 1][0];
+  $('bmOut').innerHTML = '<table><tr><th>رتبه</th><th>جمله</th><th>احتمال کل</th></tr>' +
+    last.map((b, i) => `<tr class="flash ${i === 0 ? 'hit' : ''}"><td>${fa(i + 1)}</td><td>${b.path.join(' ')}</td><td class="num">${pct(Math.exp(b.lp))}</td></tr>`).join('') + '</table>' +
+    `<p class="legend">Greedy (B=۱): ${gl.path.join(' ')} با احتمال ${pct(Math.exp(gl.lp))}. در هر گام ${fa(B)} مسیر نگه داشته شد.</p>`;
+}
+
+/* ===== 12. Fine-tuning ===== */
+COL.c12 = '#9c5b00';
+const domPairs = [];
+sents.filter(w => w.includes('کتاب')).forEach(w => { for (let i = 0; i < w.length - 1; i++) domPairs.push([wid(w[i]), wid(w[i + 1])]); });
+const mkNet = () => { const r = mul32(42); return { E: vocab.map(() => Array.from({ length: DIM }, () => (r() - .5) * .6)), W: Array.from({ length: DIM }, () => Array.from({ length: VN }, () => (r() - .5) * .6)), b: Array(VN).fill(0) }; };
+function pOf(nn, x) {
+  const e = nn.E[x], z = nn.b.map((b, v) => b + e.reduce((a, ev, k) => a + ev * nn.W[k][v], 0));
+  const m = Math.max(...z), ex = z.map(t => Math.exp(t - m)), s2 = ex.reduce((a, b) => a + b, 0); return ex.map(t => t / s2);
+}
+const lossOf = (nn, ps) => -ps.reduce((a, [x, y]) => a + Math.log(pOf(nn, x)[y]), 0) / ps.length;
+function sgd(nn, ps, lr, freezeE) {
+  const gE = nn.E.map(r => r.map(() => 0)), gW = nn.W.map(r => r.map(() => 0)), gb = Array(VN).fill(0);
+  ps.forEach(([x, y]) => {
+    const p = pOf(nn, x), d = p.slice(), e = nn.E[x]; d[y] -= 1;
+    for (let v = 0; v < VN; v++) { gb[v] += d[v]; for (let k = 0; k < DIM; k++) { gW[k][v] += e[k] * d[v]; gE[x][k] += nn.W[k][v] * d[v]; } }
+  });
+  const N = ps.length;
+  for (let k = 0; k < DIM; k++) for (let v = 0; v < VN; v++) nn.W[k][v] -= lr * gW[k][v] / N;
+  for (let v = 0; v < VN; v++) nn.b[v] -= lr * gb[v] / N;
+  if (!freezeE) nn.E.forEach((r, x) => r.forEach((_, k) => r[k] -= lr * gE[x][k] / N));
+}
+let ft, ftLab, ftA, ftD, ftN, ftStage, ftSnap;
+function ftInit() { ft = mkNet(); ftN = 0; ftLab = [0]; ftA = [lossOf(ft, pairs)]; ftD = [lossOf(ft, domPairs)]; ftStage = 'شروع: وزن‌های تصادفی'; ftSnap = null; }
+function ftRun(ps, steps, lr, freeze, stage) {
+  for (let i = 1; i <= steps; i++) { sgd(ft, ps, lr, freeze); ftN++; if (i % 10 === 0) { ftLab.push(ftN); ftA.push(lossOf(ft, pairs)); ftD.push(lossOf(ft, domPairs)); } }
+  ftStage = stage;
+}
+function renderFt() {
+  $('ftLRV').textContent = num(parseFloat($('ftLR').value), 1);
+  ftChart.data.labels = ftLab.map(fa); ftChart.data.datasets[0].data = ftA; ftChart.data.datasets[1].data = ftD; ftChart.update('none');
+  $('ftStats').textContent = `${ftStage} | گام ${fa(ftN)} | loss عمومی: ${num(ftA[ftA.length - 1], 3)} | loss حوزهٔ «کتاب»: ${num(ftD[ftD.length - 1], 3)}`;
+  const c = $('ftCtx').value, cands = toDist(biNext[c]), dc = {}; domPairs.filter(([x]) => x === wid(c)).forEach(([, y]) => dc[vocab[y]] = (dc[vocab[y]] || 0) + 1);
+  const dn = sum(dc), pn = ft ? pOf(ft, wid(c)) : [], ps = ftSnap ? pOf(ftSnap, wid(c)) : null;
+  $('ftTable').innerHTML = '<table><tr><th>کلمهٔ بعدی</th><th>واقعی (کل داده)</th><th>واقعی (حوزهٔ کتاب)</th><th>پس از پیش‌آموزش</th><th>اکنون</th></tr>' +
+    cands.map(r => `<tr><td>${r.w}</td><td class="num">${pct(r.p)}</td><td class="num">${dn ? pct((dc[r.w] || 0) / dn) : '—'}</td><td class="num">${ps ? pct(ps[wid(r.w)]) : '—'}</td><td class="num"><span class="bar" style="width:${Math.round(pn[wid(r.w)] * 60)}px"></span>${pct(pn[wid(r.w)])}</td></tr>`).join('') + '</table>';
+}
+
+/* ===== 13. RLHF (toy policy + reward model) ===== */
+COL.c13 = '#a8325e';
+let rlD, rlTh, rlR;
+const softmax = th => { const m = Math.max(...th), e = th.map(t => Math.exp(t - m)), z = e.reduce((a, b) => a + b, 0); return e.map(x => x / z); };
+function rlInit() { rlD = toDist(biNext[$('rlCtx').value]); rlTh = rlD.map(r => Math.log(r.p)); rlR = rlD.map(() => 0); }
+function rlRL(n) {
+  const beta = parseFloat($('rlB').value);
+  for (let s2 = 0; s2 < n; s2++) {
+    const pi = softmax(rlTh), rp = rlR.map((r, i) => r - beta * Math.log(pi[i] / rlD[i].p)), b = pi.reduce((a, p, i) => a + p * rp[i], 0);
+    rlTh = rlTh.map((t, i) => t + 0.5 * pi[i] * (rp[i] - b));
+  }
+}
+function renderRl() {
+  $('rlBV').textContent = num(parseFloat($('rlB').value), 1);
+  const pi = softmax(rlTh), kl = pi.reduce((a, p, i) => a + p * Math.log(p / rlD[i].p), 0);
+  $('rlTable').innerHTML = '<table><tr><th>کلمه</th><th>مدل اولیه π₀</th><th>پاداش r (از انسان)</th><th>ارزیابی شما</th><th>مدل فعلی π</th></tr>' +
+    rlD.map((r, i) => `<tr><td>${r.w}</td><td class="num">${pct(r.p)}</td><td class="num">${rlR[i] > 0 ? '+' : ''}${num(rlR[i], 1)}</td>
+      <td><button class="btn alt sm" data-i="${i}" data-r="1" aria-label="خوب">👍</button> <button class="btn alt sm" data-i="${i}" data-r="-1" aria-label="بد">👎</button></td>
+      <td class="num"><span class="bar" style="width:${Math.round(pi[i] * 60)}px"></span>${pct(pi[i])}</td></tr>`).join('') + '</table>';
+  $('rlStats').textContent = `فاصلهٔ KL از مدل اولیه: ${num(kl, 3)}. هرچه بیشتر باشد مدل از رفتار اولیه‌اش دورتر شده است.`;
+}
+
+/* ===== Extra guidance for every tab: goal + "more" ===== */
+const MORE = {
+  s1: ['توضیح دهید یک مدل زبانی ساده فقط با شمارش، کلمهٔ بعدی را چطور حدس می‌زند.', 'مدل‌های بزرگ هم همین کار را می‌کنند (حدس کلمهٔ بعدی)، اما به‌جای جدول شمارش از شبکهٔ عصبی استفاده می‌کنند. ضعف بایگرام: فقط یک کلمهٔ قبلی را می‌بیند و ترکیب‌های ندیده را نمی‌شناسد.'],
+  s2: ['بفهمید زمینهٔ بیشتر چه سودی دارد و چرا back-off لازم است.', 'با بزرگ‌شدن n تعداد ترکیب‌ها منفجر می‌شود و بیشترشان هرگز در داده نیستند (مشکل پراکندگی). شبکه‌های عصبی با بردار و تعمیم این مشکل را کم می‌کنند.'],
+  s3: ['احتمال شرطی را با شمردن بفهمید و فرمول بیز را حساب کنید؛ پایهٔ همهٔ مراحل بعد.', 'P(A|B) با P(B|A) برابر نیست؛ این اشتباه رایج است. بیز پایهٔ فیلتر اسپم است و «احتمال کلمه به شرط زمینه» در مدل زبانی همان ایده است.'],
+  s4: ['ببینید softmax و دما چطور توزیع را تیز یا صاف می‌کنند.', 'دما دانش مدل را عوض نمی‌کند و فقط شیوهٔ انتخاب را تغییر می‌دهد. دمای پایین برای پاسخ دقیق و دمای بالا برای تنوع و خلاقیت است. دمای صفر همان Greedy است.'],
+  s6: ['ببینید متن چطور به عدد و بردار تبدیل می‌شود.', 'واژگان واقعی ده‌ها هزار توکن دارد و توکن‌ها اغلب زیرکلمه‌اند (مثلاً «کتاب‌ها» = «کتاب» + «ها») تا کلمه‌های نادر هم پوشش یابند. بردارها صدها تا هزاران بعد دارند.'],
+  s10: ['مفهوم Loss، گرادیان و Backpropagation را ببینید.', 'هر گام آموزش کوچک است؛ مدل‌های بزرگ این حلقه را میلیون‌ها بار روی دسته‌های (Batch) کوچک از داده‌های عظیم تکرار می‌کنند. یک دور کامل روی داده یک Epoch است.'],
+  s7: ['بفهمید حافظه و دروازه‌ها چه کمکی می‌کنند.', 'LSTM جمله را مرحله‌به‌مرحله می‌خواند، پس نمی‌توان آن را خوب موازی کرد و برای جمله‌های بسیار بلند حافظه‌اش ضعیف می‌شود. این دو دلیل اصلی آمدن ترنسفورمر بود.'],
+  s5: ['وزن توجه و نقش Q، K و V را بفهمید.', 'Q می‌پرسد «دنبال چه هستم؟»، K می‌گوید «من چه دارم؟» و V همان اطلاعاتی است که منتقل می‌شود. هزینهٔ توجه با مربع طول جمله زیاد می‌شود و برای همین طول زمینهٔ مدل‌ها محدود است.'],
+  s9: ['اجزای یک بلوک ترنسفورمر و ترتیبشان را بشناسید.', 'مدل‌های بزرگ دهها تا صدها بلوک پشت‌سرهم دارند و بخش بزرگی از پارامترها در FFN است، نه در توجه.'],
+  s8: ['تصویر کامل ساختار و فرق Encoder و Decoder را داشته باشید.', 'هنگام تولید، مدل خروجی کلمه‌های قبلی را در حافظه‌ای به نام KV-cache نگه می‌دارد تا هر بار از اول محاسبه نشود.'],
+  s11: ['فرق Greedy، دما، Top-k، Top-p و Beam Search را بدانید و بتوانید انتخاب کنید.', 'همین مدل با روش تولید متفاوت رفتار متفاوتی دارد؛ بخشی از «شخصیت» پاسخ‌ها از تنظیم همین پارامترها می‌آید.'],
+  s12: ['بفهمید پیش‌آموزش و Fine-tuning چه فرقی دارند و فراموشی یعنی چه.', 'Fine-tuning معمولاً با نرخ یادگیری کوچک‌تر و داده‌ای بسیار کمتر انجام می‌شود. روش‌هایی مثل LoRA فقط بخش کوچکی از وزن‌ها را آموزش می‌دهند.'],
+  s14: ['بدانید مدل را چطور بسنجید و چرا احتمال صفر مشکل است.', 'Perplexity فقط «عادی‌بودن آماری» را می‌سنجد، نه درستی محتوا؛ مدل می‌تواند روان و پر از خطا باشد. برای سنجش واقعی، Benchmark و ارزیابی انسانی هم لازم است.'],
+  s15: ['ببینید BPE چطور از حرف‌ها توکن می‌سازد و چرا کلمهٔ ناشناخته مسئله نیست.', 'توکن‌ساز روی زبان‌ها فرق می‌کند: زبانی که کم در داده بوده، به تکه‌های کوچک‌تر شکسته می‌شود و برای همان متن توکن بیشتری (هزینهٔ بیشتر) مصرف می‌کند.'],
+  s16: ['مرتبهٔ بزرگی پارامتر، حافظه و هزینهٔ آموزش را حس کنید.', 'افزایش اندازهٔ مدل بدون افزایش داده کمکی نمی‌کند؛ قوانین مقیاس می‌گویند این دو باید با هم رشد کنند.'],
+  s17: ['بفهمید مدل دقیقاً چه چیزی را «می‌بیند» و RAG چه کمکی می‌کند.', 'مدل بعد از آموزش چیز تازه‌ای یاد نمی‌گیرد؛ هر چه در پرامپت و پنجرهٔ زمینه نباشد برای او وجود ندارد. به همین دلیل پرامپت خوب و بازیابی درست اهمیت دارند.'],
+  s18: ['تصویر کلی خط تولید یک LLM را داشته باشید و بدانید هر قطعه کجا قرار می‌گیرد.', 'در عمل بیشتر هزینهٔ آموزش مدل پایه در پیش‌آموزش است، اما بیشتر تفاوت «حس استفاده» از مدل در داده و مراحل بعد از آن (SFT و RLHF) ساخته می‌شود.'],
+  s19: ['ببینید پاک‌سازی داده چطور احتمال‌ها را عوض می‌کند و نشت دادهٔ آزمون چرا خطرناک است.', 'نشت یعنی سنجش مدل با چیزی که در آموزش دیده؛ نتیجه‌ای که منتشر می‌شود خوش‌بینانه است. برای همین جداکردن دادهٔ آزمون قبل از هر پاک‌سازی و فیلتر انجام می‌شود.'],
+  s20: ['تفاوت SGD و Adam و نقش warmup و کاهش نرخ یادگیری را ببینید.', 'نرخ یادگیری مهم‌ترین «دکمه» آموزش است. بیش‌ازحد بزرگ باشد، loss نوسان می‌کند یا واگرا می‌شود؛ بیش‌ازحد کوچک باشد، آموزش بسیار کند است.'],
+  s21: ['بفهمید KV-cache چرا لازم است و چه هزینه‌ای دارد.', 'سرعت پاسخ‌دادن به کاربر نهایی بیشتر به حافظه و پهنای باند GPU وابسته است تا به توان محاسبه؛ برای همین بهینه‌سازی استنتاج یک حوزهٔ مهندسی جداست.'],
+  s13: ['بفهمید RLHF چرا لازم است و جریمهٔ KL چه می‌کند.', 'پیش‌آموزش مدل را «محتمل‌گو» می‌کند و RLHF آن را به «مفید و بی‌خطر» نزدیک می‌کند. بدون KL مدل می‌تواند ضعف مدل پاداش را پیدا و سوءاستفاده کند (reward hacking).']
+};
+Object.entries(MORE).forEach(([id, [goal, more]]) => {
+  const sec = $(id);
+  sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="goal"><b>هدف این مرحله:</b> ${goal}</p>`);
+  sec.insertAdjacentHTML('beforeend', `<details class="more"><summary>بیشتر بدانید</summary><p>${more}</p></details>`);
+});
+
+/* wiring for tabs 11, 12, 13 */
+const dcChart = mkChart('dcChart', [{ label: 'اصلی', data: [], backgroundColor: '#c9d1dc', borderRadius: 6 }, { label: 'نهایی', data: [], backgroundColor: COL.c11, borderRadius: 6 }]);
+const cw = Object.keys(biNext).sort((a, b) => a.localeCompare(b, 'fa')), cwOpts = cw.map(w => `<option>${w}</option>`).join('');
+['dcCtx', 'bmStart', 'ftCtx', 'rlCtx'].forEach(id => $(id).innerHTML = cwOpts);
+$('dcCtx').value = cw.reduce((b, w) => Object.keys(biNext[w]).length > Object.keys(biNext[b]).length ? w : b, cw[0]);
+$('bmStart').value = 'من'; $('ftCtx').value = 'امروز'; $('rlCtx').value = $('dcCtx').value;
+$('dcCtx').addEventListener('change', () => { dcTally = {}; $('dcTally').textContent = ''; $('dcPick').textContent = ''; renderDec(); });
+['dcT', 'dcK', 'dcP'].forEach(id => $(id).addEventListener('input', () => { dcTally = {}; $('dcTally').textContent = ''; renderDec(); }));
+$('dcSample').addEventListener('click', () => decSample(1));
+$('dcSample100').addEventListener('click', () => decSample(100));
+$('dcGreedy').addEventListener('click', () => { const d = decDist().d; $('dcPick').innerHTML = `Greedy: <span class="picked">${d[0].w}</span>`; });
+['bmStart', 'bmW', 'bmL'].forEach(id => $(id).addEventListener('input', renderBeam));
+const ftChart = new Chart($('ftChart'), { type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'loss عمومی (همهٔ جمله‌ها)', data: [], borderColor: '#5d6b80', backgroundColor: '#5d6b80', pointRadius: 0, tension: .2 },
+    { label: 'loss حوزهٔ «کتاب»', data: [], borderColor: COL.c12, backgroundColor: COL.c12, pointRadius: 0, tension: .2 }] },
+  options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { min: 0 }, x: { title: { display: true, text: 'گام آموزش' }, ticks: { maxTicksLimit: 8 } } }, plugins: { legend: { labels: { usePointStyle: true } } } } });
+ftInit();
+$('ftPre').addEventListener('click', () => { ftRun(pairs, 300, 2, false, 'پس از پیش‌آموزش'); ftSnap = JSON.parse(JSON.stringify(ft)); renderFt(); });
+$('ftTune').addEventListener('click', () => { ftRun(domPairs, 100, parseFloat($('ftLR').value), $('ftFreeze').checked, 'پس از Fine-tune'); renderFt(); });
+$('ftReset').addEventListener('click', () => { ftInit(); renderFt(); });
+$('ftLR').addEventListener('input', renderFt); $('ftCtx').addEventListener('change', renderFt);
+rlInit();
+$('rlCtx').addEventListener('change', () => { rlInit(); renderRl(); });
+$('rlB').addEventListener('input', renderRl);
+$('rlRun').addEventListener('click', () => { rlRL(20); renderRl(); });
+$('rlReset').addEventListener('click', () => { rlInit(); renderRl(); });
+$('rlTable').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { const i = +b.dataset.i; rlR[i] = Math.max(-2, Math.min(2, rlR[i] + 0.5 * b.dataset.r)); renderRl(); } });
+
+/* ===== 14. Perplexity + smoothing ===== */
+COL.c14 = '#5a6b00';
+const uni = {}; sents.flat().forEach(w => uni[w] = (uni[w] || 0) + 1);
+const NU = sents.flat().length;
+function lmProb(model, k, ctx, w) {
+  const Vn = vocab.length + 1;                       // +1 for unknown words
+  if (model === 'uni' || ctx.length === 0) return { p: ((uni[w] || 0) + k) / (NU + k * Vn), src: 'یونیگرام' };
+  if (model === 'tri' && ctx.length >= 2) {
+    const c = triNext[ctx[ctx.length - 2] + '|' + ctx[ctx.length - 1]], tot = c ? sum(c) : 0;
+    if (tot + k * Vn > 0) return { p: ((c ? c[w] || 0 : 0) + k) / (tot + k * Vn), src: 'ترایگرام' };
+  }
+  const c = biNext[ctx[ctx.length - 1]], tot = c ? sum(c) : 0;
+  return { p: tot + k * Vn > 0 ? ((c ? c[w] || 0 : 0) + k) / (tot + k * Vn) : 0, src: 'بایگرام' };
+}
+function pplOf(toks, model, k) {
+  const rows = toks.map((w, i) => { const ctx = toks.slice(Math.max(0, i - 2), i); return { w, ctx, ...lmProb(model, k, ctx, w) }; });
+  const lp = rows.reduce((a, r) => a + (r.p > 0 ? Math.log(r.p) : -Infinity), 0);
+  return { rows, ppl: Math.exp(-lp / Math.max(1, rows.length)), lp, n: rows.length };
+}
+const fPpl = x => isFinite(x) ? num(x, 1) : '∞';
+const PP_EX = [['جملهٔ دیده‌شده در آموزش', DATA[0]], ['جملهٔ تازه با کلمه‌های آشنا', 'او امروز کتاب خرید'], ['ترتیب نادرست', 'دانشگاه به من رفتم'], ['کلمهٔ ناشناخته', 'من امروز به کتابخانه رفتم']];
+function renderPpl() {
+  const model = $('ppModel').value, k = parseFloat($('ppK').value), toks = norm($('ppText').value).split(' ').filter(Boolean);
+  $('ppKV').textContent = num(k, 2);
+  if (!toks.length) { $('ppOut').innerHTML = ''; $('ppCmp').innerHTML = ''; return; }
+  const R = pplOf(toks, model, k);
+  $('ppOut').innerHTML = '<table><tr><th>کلمه</th><th>زمینه</th><th>مدل</th><th>احتمال</th></tr>' +
+    R.rows.map(r => `<tr class="flash ${r.p === 0 ? 'hit' : ''}"><td>${r.w}</td><td>${r.ctx.join(' ') || '—'}</td><td>${r.src}</td><td class="num" style="${r.p === 0 ? 'color:#c0392b;font-weight:700' : ''}">${r.p === 0 ? '۰ (مشکل!)' : pct(r.p)}</td></tr>`).join('') + '</table>' +
+    `<p style="margin:10px 0 0">Perplexity این جمله: <span class="tval" style="color:var(--c14)">${fPpl(R.ppl)}</span> <span class="legend">${isFinite(R.ppl) ? 'یعنی مدل در هر کلمه تقریباً بین ' + fa(Math.round(R.ppl)) + ' گزینه مردد است.' : 'چون دست‌کم یک احتمال صفر است.'}</span></p>`;
+  const all = m => { const t = DATA.map(d => pplOf(tok(d), m, k)); return Math.exp(-t.reduce((a, x) => a + x.lp, 0) / t.reduce((a, x) => a + x.n, 0)); };
+  $('ppCmp').innerHTML = '<table style="margin-top:12px"><tr><th>مدل</th><th>این جمله</th><th>میانگین روی دیتاست آموزش</th></tr>' +
+    [['uni', 'یونیگرام'], ['bi', 'بایگرام'], ['tri', 'ترایگرام']].map(([m, n]) => `<tr><td>${n}</td><td class="num">${fPpl(pplOf(toks, m, k).ppl)}</td><td class="num">${fPpl(all(m))}</td></tr>`).join('') + '</table>';
+}
+
+/* ===== 15. BPE ===== */
+COL.c15 = '#7b1fa2';
+const wfreq = {}; sents.flat().forEach(w => wfreq[w] = (wfreq[w] || 0) + 1);
+const zw = String.fromCharCode(8204), showT = t => t.split(zw).join('_');
+let bpSeg, bpMerges;
+const bpInit = () => { bpSeg = Object.keys(wfreq).map(w => ({ w, t: [...w], f: wfreq[w] })); bpMerges = []; };
+function bpPairs() {
+  const c = {}; bpSeg.forEach(o => { for (let i = 0; i < o.t.length - 1; i++) { const k = o.t[i] + '|' + o.t[i + 1]; c[k] = (c[k] || 0) + o.f; } });
+  return Object.entries(c).sort((a, b) => b[1] - a[1]);
+}
+const bpApply = (t, a, b) => { const n = []; for (let i = 0; i < t.length; i++) { if (i < t.length - 1 && t[i] === a && t[i + 1] === b) { n.push(a + b); i++; } else n.push(t[i]); } return n; };
+function bpMerge() { const pr = bpPairs(); if (!pr.length) return; const [a, b] = pr[0][0].split('|'); bpMerges.push([a, b]); bpSeg.forEach(o => o.t = bpApply(o.t, a, b)); }
+function renderBpe() {
+  const total = bpSeg.reduce((a, o) => a + o.t.length * o.f, 0), pr = bpPairs().slice(0, 6);
+  $('bpStats').textContent = `ادغام‌های انجام‌شده: ${fa(bpMerges.length)} | تعداد کل توکن‌های دیتاست: ${fa(total)} (در آغاز ${fa(sents.flat().reduce((a, w) => a + [...w].length, 0))})`;
+  $('bpPairs').innerHTML = '<table><tr><th>جفت پرتکرار بعدی</th><th>تعداد</th></tr>' + pr.map(([k, c], i) => `<tr class="${i === 0 ? 'hit' : ''}"><td>${showT(k.split('|').join(' + '))}</td><td class="num">${fa(c)}</td></tr>`).join('') + '</table>' +
+    (bpMerges.length ? `<p class="legend">ادغام‌ها: ${bpMerges.map(m => showT(m[0] + m[1])).join('، ')}</p>` : '');
+  $('bpSeg').innerHTML = '<table><tr><th>کلمه</th><th>توکن‌ها</th></tr>' + bpSeg.map(o => `<tr><td>${showT(o.w)}</td><td>${o.t.map(x => `<span class="hc">${showT(x)}</span>`).join(' ')}</td></tr>`).join('') + '</table>';
+  let t = [...norm($('bpWord').value).replace(/\s/g, '')]; bpMerges.forEach(([a, b]) => t = bpApply(t, a, b));
+  $('bpTok').innerHTML = t.length ? t.map(x => `<span class="chip a">${showT(x)}</span>`).join('') + `<span class="legend">&nbsp;${fa(t.length)} توکن</span>` : '';
+}
+
+/* ===== 16. Scale calculator ===== */
+COL.c16 = '#455a64';
+const fmtBig = n => n >= 1e12 ? num(n / 1e12, 2) + ' تریلیون' : n >= 1e9 ? num(n / 1e9, 2) + ' میلیارد' : n >= 1e6 ? num(n / 1e6, 1) + ' میلیون' : n >= 1e3 ? num(n / 1e3, 1) + ' هزار' : num(n, 0);
+const sci = x => { const e = Math.floor(Math.log10(x)); return num(x / 10 ** e, 1) + ' × ۱۰^' + fa(e); };
+const fmtBytes = b => b >= 1e12 ? num(b / 1e12, 1) + ' ترابایت' : b >= 1e9 ? num(b / 1e9, 1) + ' گیگابایت' : num(b / 1e6, 1) + ' مگابایت';
+const fmtTime = s2 => { const d = s2 / 86400; return d >= 730 ? num(d / 365, 1) + ' سال' : d >= 2 ? num(d, 1) + ' روز' : num(s2 / 3600, 1) + ' ساعت'; };
+function renderScale() {
+  const d = +$('scD').value, L = +$('scL').value, V2 = +$('scV').value, T = +$('scT').value, G = +$('scG').value;
+  $('scLV').textContent = fa(L); $('scVV').textContent = fa(V2);
+  const N = 12 * L * d * d + V2 * d, flops = 6 * N * T, secs = flops / (G * 2e14), toy = VN * DIM * 2 + VN;
+  const rows = [['تعداد پارامتر (N)', fmtBig(N)], ['شبکهٔ کوچک تب آموزش (برای مقایسه)', fa(toy) + ' پارامتر'],
+    ['حافظهٔ استنتاج (۱۶ بیت)', fmtBytes(2 * N)], ['حافظهٔ استنتاج (فشرده ۴ بیتی)', fmtBytes(0.5 * N)], ['حافظهٔ آموزش با Adam', fmtBytes(16 * N)],
+    ['محاسبهٔ آموزش (FLOPs)', sci(flops)], ['زمان آموزش با ' + fa(G) + ' GPU', fmtTime(secs)],
+    ['داده‌ی بهینه (≈ ۲۰ × N)', fmtBig(20 * N) + ' توکن' + (T < 10 * N ? ' (داده‌ات کم است)' : T > 40 * N ? ' (داده‌ات بیش از لازم است)' : ' (متعادل)')]];
+  $('scOut').innerHTML = '<table>' + rows.map(([a, b]) => `<tr class="flash"><td>${a}</td><td class="num"><b>${b}</b></td></tr>`).join('') + '</table>';
+}
+
+/* ===== 17. Context window + RAG ===== */
+COL.c17 = '#e65100';
+function renderCx() {
+  const toks = norm($('cxText').value).split(' ').filter(Boolean), W = +$('cxW').value, cut = Math.max(0, toks.length - W);
+  $('cxWV').textContent = fa(W);
+  $('cxView').innerHTML = toks.map((t, i) => `<span class="hc ${i < cut ? 'cut' : ''}">${t}</span>`).join('');
+  $('cxInfo').textContent = `${fa(toks.length)} توکن در متن هست. مدل فقط ${fa(Math.min(W, toks.length))} توکن آخر را می‌بیند و ${fa(cut)} توکن اول برایش وجود ندارد.`;
+  const qv = ws => { const v = [0, 0, 0, 0]; ws.forEach(w => { if (vocab.includes(w)) embJ(w).forEach((x, k) => v[k] += x / ws.length); }); return v; };
+  const q = norm($('cxQ').value).split(' ').filter(Boolean), qe = qv(q);
+  const sc = DATA.map((t, i) => [i, cosine(qe, qv(sents[i]))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $('cxRag').innerHTML = '<table><tr><th>سند بازیابی‌شده</th><th>شباهت</th></tr>' + sc.map(([i, c]) => `<tr class="flash"><td>${DATA[i]}</td><td class="num">${num(c, 2)}</td></tr>`).join('') + '</table>';
+  $('cxPrompt').textContent = '[دستور سیستم] به پرسش فقط با تکیه بر سندها پاسخ بده.\n[سندها]\n' + sc.map(([i], j) => `${fa(j + 1)}. ${DATA[i]}`).join('\n') + `\n[پرسش] ${q.join(' ')}`;
+}
+
+/* wiring for tabs 14-17 */
+$('ppEx').innerHTML = PP_EX.map(([n], i) => `<option value="${i}">${n}</option>`).join('');
+$('ppEx').value = 1;
+$('ppEx').addEventListener('change', () => { $('ppText').value = PP_EX[+$('ppEx').value][1]; renderPpl(); });
+['ppText', 'ppModel', 'ppK'].forEach(id => $(id).addEventListener('input', renderPpl));
+bpInit();
+$('bpMerge').addEventListener('click', () => { bpMerge(); renderBpe(); });
+$('bpMerge5').addEventListener('click', () => { for (let i = 0; i < 5; i++) bpMerge(); renderBpe(); });
+$('bpReset').addEventListener('click', () => { bpInit(); renderBpe(); });
+$('bpWord').addEventListener('input', renderBpe);
+$('scD').innerHTML = [128, 512, 768, 1024, 2048, 4096, 8192].map(v => `<option value="${v}">${fa(v)}</option>`).join(''); $('scD').value = 768;
+$('scT').innerHTML = [[1e9, '۱ میلیارد'], [1e10, '۱۰ میلیارد'], [1e11, '۱۰۰ میلیارد'], [1e12, '۱ تریلیون'], [1e13, '۱۰ تریلیون']].map(([v, n]) => `<option value="${v}">${n}</option>`).join(''); $('scT').value = 1e10;
+$('scG').innerHTML = [1, 8, 64, 512, 4096].map(v => `<option value="${v}">${fa(v)}</option>`).join(''); $('scG').value = 64;
+['scD', 'scL', 'scV', 'scT', 'scG'].forEach(id => $(id).addEventListener('input', renderScale));
+document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+  const [d, L, V2, T] = b.dataset.p.split(',').map(Number); $('scD').value = d; $('scL').value = L; $('scV').value = V2; $('scT').value = T * 1e9; renderScale();
+}));
+$('cxText').value = DATA.slice(0, 6).join(' ');
+['cxText', 'cxW', 'cxQ'].forEach(id => $(id).addEventListener('input', renderCx));
+
+/* ===== 18. Roadmap ===== */
+COL.c18 = '#37474f';
+const RM = [
+  { t: '۱. داده', d: 'جمع‌آوری متن از وب، کتاب و کد؛ پاک‌سازی، حذف تکراری، فیلتر کیفیت و جداکردن دادهٔ آزمون. بیشترین زمان تیم‌ها همین‌جا می‌گذرد.', io: 'ورودی: متن خام. خروجی: مجموعهٔ تمیز.', risk: 'ریسک: داده کم‌کیفیت، تکراری یا آلوده به دادهٔ آزمون.', tabs: ['s19'] },
+  { t: '۲. توکن‌ساز', d: 'متن را به توکن (معمولاً زیرکلمه با BPE) می‌شکند و هر توکن را به یک شناسه و سپس بردار تبدیل می‌کند.', io: 'ورودی: متن. خروجی: دنبالهٔ شناسه‌ها و بردارها.', risk: 'ریسک: زبان‌های کم‌منبع توکن بیشتری مصرف می‌کنند.', tabs: ['s15', 's6'] },
+  { t: '۳. معماری', d: 'چیدن بلوک‌های ترنسفورمر: توجه چندسر، Add و Norm و FFN، تکرارشده N بار، با Embedding در ورودی و softmax در خروجی.', io: 'ورودی: بردارها. خروجی: توزیع کلمهٔ بعدی.', risk: 'ریسک: انتخاب اندازه‌ای که با داده و محاسبات جور نیست.', tabs: ['s7', 's5', 's9', 's8'] },
+  { t: '۴. پیش‌آموزش', d: 'پیش‌بینی کلمهٔ بعدی روی تریلیون‌ها توکن، با Adam، warmup و کاهش نرخ یادگیری روی هزاران GPU. گران‌ترین مرحله.', io: 'ورودی: مجموعهٔ داده. خروجی: مدل پایه.', risk: 'ریسک: واگرایی آموزش، هزینه، خرابی سخت‌افزار.', tabs: ['s10', 's20', 's16'] },
+  { t: '۵. SFT و Fine-tuning', d: 'ادامهٔ آموزش با نمونه‌گفت‌وگوهای خوب تا مدل پایه دستورپذیر شود یا در یک حوزه تخصصی شود.', io: 'ورودی: مدل پایه و دادهٔ کم. خروجی: مدل دستورپذیر.', risk: 'ریسک: فراموشی توانایی‌های عمومی.', tabs: ['s12'] },
+  { t: '۶. هم‌راستاسازی (RLHF)', d: 'یادگیری از ترجیح انسان‌ها با مدل پاداش و یادگیری تقویتی تا پاسخ‌ها مفید، صادق و بی‌خطر شوند.', io: 'ورودی: مقایسه‌های انسانی. خروجی: دستیار.', risk: 'ریسک: reward hacking و سوگیری ارزیاب‌ها.', tabs: ['s13'] },
+  { t: '۷. ارزیابی', d: 'سنجش با Perplexity، Benchmarkها، ارزیابی انسانی و آزمون تیم قرمز، در تمام مراحل نه فقط در پایان.', io: 'ورودی: مدل. خروجی: گزارش توانایی و ریسک.', risk: 'ریسک: نشت دادهٔ آزمون و معیارهای گمراه‌کننده.', tabs: ['s14', 's19'] },
+  { t: '۸. استنتاج و سرو', d: 'اجرای مدل برای کاربران: KV-cache، batching، فشرده‌سازی و روش‌های نمونه‌گیری مثل دما، top-p و beam.', io: 'ورودی: پرامپت. خروجی: متن تولیدشده.', risk: 'ریسک: هزینه و تأخیر.', tabs: ['s21', 's11'] },
+  { t: '۹. کاربرد', d: 'پرامپت‌نویسی، مدیریت پنجرهٔ زمینه، RAG و ابزارها که مدل را به کار واقعی وصل می‌کنند.', io: 'ورودی: نیاز کاربر. خروجی: محصول.', risk: 'ریسک: توهم و اتکای بی‌جا به خروجی.', tabs: ['s17'] }
+];
+let rmSel = 0;
+function renderRm() {
+  const nm = k => document.querySelector(`nav button[data-tab="${k}"]`).textContent, r = RM[rmSel];
+  $('rmFlow').innerHTML = RM.map((x, i) => `<button class="blk ${i === rmSel ? 'on' : ''}" data-i="${i}">${x.t}</button>`).join('<span class="arr">←</span>');
+  $('rmDetail').innerHTML = `<b>${r.t}</b><p style="margin:6px 0">${r.d}</p><p class="legend">${r.io}<br>${r.risk}</p><div class="vals">` +
+    r.tabs.map(k => `<button class="btn alt sm" data-go="${k}">${nm(k)}</button>`).join('') + '</div>';
+}
+
+/* ===== 19. Data cleaning ===== */
+COL.c19 = '#6d4c41';
+const AR_YE = String.fromCharCode(1610), AR_KAF = String.fromCharCode(1603);
+const RAW = ['من امروز به دانشگاه رفتم', 'من امروز به دانشگاه رفتم', 'من امروز به دانشگاه رفتم', 'من امروز به دانشگاه رفتم', 'او دیروز به مدرسه رفت',
+  'ما فردا به دانشگاه می‌رویم', 'من امروز ' + AR_KAF + 'تاب خواندم', 'او دیروز ' + AR_KAF + 'تاب خرید', 'من دیروز کتاب خواندم', 'http://spam.example کلیک کنید!!! خرید ارزان',
+  'asdf qwer zxcv', 'من', 'ما فردا کتاب خواهیم خواند', 'او به مدرسه علاقه دارد', 'من امروز  به  مدرسه رفتم', '۱۲۳۴۵ ۶۷۸۹۰', 'من به دانشگاه علاقه دارم', 'او فردا کتاب می‌خواند'];
+const TEST = ['او فردا کتاب می‌خواند', 'ما دیروز به دانشگاه رفتیم'];
+function dtProcess() {
+  const f = id => $(id).checked, seen = new Set();
+  return RAW.map(line => {
+    let t = line;
+    if (f('dtNorm')) t = norm(t.split(AR_YE).join('ی').split(AR_KAF).join('ک'));
+    let why = null;
+    if (f('dtJunk') && (/[A-Za-z0-9۰-۹]/.test(t) || t.includes('!!'))) why = 'نویز';
+    else if (f('dtShort') && t.split(' ').filter(Boolean).length < 3) why = 'خیلی کوتاه';
+    else if (f('dtDup') && seen.has(t)) why = 'تکراری';
+    else if (f('dtLeak') && TEST.includes(t)) why = 'نشت دادهٔ آزمون';
+    if (!why) seen.add(t);
+    return { line, t, why };
+  });
+}
+function bgTrain(lines) {
+  const bi = {}, u = {}; let N = 0;
+  lines.forEach(l => { const w = l.split(' ').filter(Boolean); w.forEach((x, i) => { u[x] = (u[x] || 0) + 1; N++; if (i < w.length - 1) { bi[x] ??= {}; bi[x][w[i + 1]] = (bi[x][w[i + 1]] || 0) + 1; } }); });
+  return { bi, u, N, V: Object.keys(u).length + 1 };
+}
+function bgPpl(m, toks, k) {
+  let lp = 0;
+  toks.forEach((w, i) => {
+    let p;
+    if (i === 0) p = ((m.u[w] || 0) + k) / (m.N + k * m.V);
+    else { const c = m.bi[toks[i - 1]], tot = c ? sum(c) : 0; p = ((c ? c[w] || 0 : 0) + k) / (tot + k * m.V); }
+    lp += Math.log(p);
+  });
+  return Math.exp(-lp / toks.length);
+}
+function renderData() {
+  const R = dtProcess(), kept = R.filter(r => !r.why).map(r => r.t);
+  $('dtT1').textContent = TEST[0];
+  $('dtStats').textContent = `از ${fa(RAW.length)} خط خام، ${fa(kept.length)} خط ماند.`;
+  $('dtTable').innerHTML = '<tr><th>خط خام</th><th>وضعیت</th></tr>' + R.map(r => `<tr class="${r.why ? '' : 'hit'}"><td>${r.line}</td><td>${r.why ? '✗ ' + r.why : '✓ نگه داشته شد'}</td></tr>`).join('');
+  const c = $('dtCtx').value, raw = bgTrain(RAW), cl = bgTrain(kept);
+  const words = [...new Set([...Object.keys(raw.bi[c] || {}), ...Object.keys(cl.bi[c] || {})])];
+  const share = (m, w) => { const x = m.bi[c]; return x ? (x[w] || 0) / sum(x) : 0; };
+  $('dtDist').innerHTML = '<table><tr><th>کلمهٔ بعد از «' + c + '»</th><th>خام</th><th>پس از پاک‌سازی</th></tr>' + words.map(w => `<tr><td>${showT(w)}</td><td class="num">${pct(share(raw, w))}</td><td class="num">${pct(share(cl, w))}</td></tr>`).join('') + '</table>';
+  $('dtPpl').innerHTML = '<table style="margin-top:10px"><tr><th>جملهٔ آزمون</th><th>Perplexity (مدل آموزش‌دیده روی دادهٔ فعلی)</th></tr>' +
+    TEST.map(t => `<tr><td>${t}</td><td class="num">${num(bgPpl(cl, t.split(' '), 0.1), 1)}</td></tr>`).join('') + '</table>';
+}
+
+/* ===== 20. Training recipe: SGD vs Adam + LR schedule ===== */
+COL.c20 = '#00796b';
+function gradsOf(nn, ps) {
+  const gE = nn.E.map(r => r.map(() => 0)), gW = nn.W.map(r => r.map(() => 0)), gb = Array(VN).fill(0), N = ps.length;
+  ps.forEach(([x, y]) => {
+    const p = pOf(nn, x), d = p.slice(), e = nn.E[x]; d[y] -= 1;
+    for (let v = 0; v < VN; v++) { gb[v] += d[v] / N; for (let k = 0; k < DIM; k++) { gW[k][v] += e[k] * d[v] / N; gE[x][k] += nn.W[k][v] * d[v] / N; } }
+  });
+  return [...gE, ...gW, gb];
+}
+const lrAt = (t, T, base, sched, warm) => {
+  if (sched === 'const') return base;
+  if (sched === 'step') return base * Math.pow(0.5, Math.floor(t / (T / 4)));
+  if (t < warm) return base * (t + 1) / warm;
+  const q = (t - warm) / Math.max(1, T - warm); return base * (0.05 + 0.95 * 0.5 * (1 + Math.cos(Math.PI * q)));
+};
+function runOpt(opt, T, base, sched, warm, clip) {
+  const nn = mkNet(), P = [...nn.E, ...nn.W, nn.b], m = P.map(r => r.map(() => 0)), v = P.map(r => r.map(() => 0)), L = [lossOf(nn, pairs)];
+  for (let t = 0; t < T; t++) {
+    const G = gradsOf(nn, pairs), lr = lrAt(t, T, base, sched, warm);
+    if (clip) { const nrm = Math.sqrt(G.reduce((a, r) => a + r.reduce((b, x) => b + x * x, 0), 0)); if (nrm > 1) G.forEach(r => r.forEach((x, i) => r[i] = x / nrm)); }
+    P.forEach((row, ri) => row.forEach((_, i) => {
+      const g = G[ri][i];
+      if (opt === 'sgd') row[i] -= lr * g;
+      else { m[ri][i] = 0.9 * m[ri][i] + 0.1 * g; v[ri][i] = 0.999 * v[ri][i] + 0.001 * g * g; row[i] -= lr * (m[ri][i] / (1 - Math.pow(0.9, t + 1))) / (Math.sqrt(v[ri][i] / (1 - Math.pow(0.999, t + 1))) + 1e-8); }
+    }));
+    if ((t + 1) % 5 === 0) L.push(lossOf(nn, pairs));
+  }
+  return L;
+}
+function renderRecipe() {
+  const T = +$('rcT').value, sched = $('rcSched').value, warm = +$('rcWarm').value, clip = $('rcClip').checked;
+  const ls = parseFloat($('rcLRs').value), la = parseFloat($('rcLRa').value);
+  $('rcLRsV').textContent = num(ls, 1); $('rcLRaV').textContent = num(la, 3); $('rcWarmV').textContent = fa(warm);
+  const A = runOpt('sgd', T, ls, sched, warm, clip), B = runOpt('adam', T, la, sched, warm, clip);
+  const labels = A.map((_, i) => fa(i * 5));
+  rcChart.data.labels = labels; rcChart.data.datasets[0].data = A; rcChart.data.datasets[1].data = B; rcChart.update('none');
+  rcLrChart.data.labels = Array.from({ length: 50 }, (_, i) => fa(Math.round(i * T / 50)));
+  rcLrChart.data.datasets[0].data = Array.from({ length: 50 }, (_, i) => lrAt(Math.round(i * T / 50), T, 1, sched, warm)); rcLrChart.update('none');
+  const first = L => { const i = L.findIndex(x => x < 1.0); return i < 0 ? 'هنوز نرسیده' : fa(i * 5) + ' گام'; };
+  $('rcOut').innerHTML = '<table><tr><th>بهینه‌ساز</th><th>loss نهایی</th><th>رسیدن به loss زیر ۱</th></tr>' +
+    [['SGD', A], ['Adam', B]].map(([n, L]) => `<tr><td>${n}</td><td class="num">${isFinite(L[L.length - 1]) ? num(L[L.length - 1], 3) : 'واگرا'}</td><td>${first(L)}</td></tr>`).join('') + '</table>';
+}
+
+/* ===== 21. KV-cache ===== */
+COL.c21 = '#ad1457';
+function renderKv() {
+  const n = +$('kvN').value, L = +$('kvL').value, d = +$('kvD').value, B = +$('kvB').value;
+  $('kvNV').textContent = fa(n); $('kvLV').textContent = fa(L); $('kvBV').textContent = fa(B);
+  const no = [], yes = []; let a = 0, b = 0;
+  for (let t = 1; t <= n; t++) { a += t; b += 1; no.push(a); yes.push(b); }
+  kvChart.data.labels = no.map((_, i) => fa(i + 1)); kvChart.data.datasets[0].data = no; kvChart.data.datasets[1].data = yes; kvChart.update('none');
+  const perTok = 2 * L * d * 2, cache = perTok * n * B;
+  $('kvOut').innerHTML = '<table>' + [
+    ['کار کل بدون cache (واحد)', fa(a)], ['کار کل با cache (واحد)', fa(b)], ['نسبت', num(a / b, 1) + ' برابر'],
+    ['حافظهٔ cache برای هر توکن (۱۶ بیت)', fmtBytes(perTok)], ['حافظهٔ cache با ' + fa(n) + ' توکن و ' + fa(B) + ' کاربر', fmtBytes(cache)]
+  ].map(([x, y]) => `<tr class="flash"><td>${x}</td><td class="num"><b>${y}</b></td></tr>`).join('') + '</table>';
+}
+
+/* wiring for tabs 18-21 */
+const lineOpts = (xt, yt) => ({ responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { min: 0, title: { display: !!yt, text: yt } }, x: { title: { display: true, text: xt }, ticks: { maxTicksLimit: 8 } } }, plugins: { legend: { labels: { usePointStyle: true } } } });
+const rcChart = new Chart($('rcChart'), { type: 'line', data: { labels: [], datasets: [
+  { label: 'SGD', data: [], borderColor: '#5d6b80', backgroundColor: '#5d6b80', pointRadius: 0 }, { label: 'Adam', data: [], borderColor: COL.c20, backgroundColor: COL.c20, pointRadius: 0 }] }, options: lineOpts('گام', 'Loss') });
+const rcLrChart = new Chart($('rcLrChart'), { type: 'line', data: { labels: [], datasets: [{ label: 'نرخ یادگیری (نسبت به مقدار پایه)', data: [], borderColor: COL.c20, backgroundColor: COL.c20, pointRadius: 0 }] }, options: lineOpts('گام', '') });
+const kvChart = new Chart($('kvChart'), { type: 'line', data: { labels: [], datasets: [
+  { label: 'بدون KV-cache', data: [], borderColor: '#c0392b', backgroundColor: '#c0392b', pointRadius: 0 }, { label: 'با KV-cache', data: [], borderColor: COL.c21, backgroundColor: COL.c21, pointRadius: 0 }] }, options: lineOpts('توکن تولیدشده', 'کار تجمعی (واحد)') });
+$('dtCtx').innerHTML = ['من', 'او', 'ما', 'امروز', 'دیروز', 'به'].map(w => `<option>${w}</option>`).join(''); $('dtCtx').value = 'امروز';
+['dtNorm', 'dtJunk', 'dtShort', 'dtDup', 'dtLeak'].forEach(id => $(id).addEventListener('input', renderData));
+$('dtCtx').addEventListener('change', renderData);
+['rcLRs', 'rcLRa', 'rcSched', 'rcWarm', 'rcT', 'rcClip'].forEach(id => $(id).addEventListener('input', renderRecipe));
+$('kvD').innerHTML = [512, 2048, 4096, 8192].map(v => `<option value="${v}">${fa(v)}</option>`).join(''); $('kvD').value = 4096;
+['kvN', 'kvL', 'kvD', 'kvB'].forEach(id => $(id).addEventListener('input', renderKv));
+$('rmFlow').addEventListener('click', e => { if (e.target.dataset.i) { rmSel = +e.target.dataset.i; renderRm(); } });
+$('rmDetail').addEventListener('click', e => { if (e.target.dataset.go) goTab(e.target.dataset.go); });
+
+/* ===== Init & events ===== */
+$('vocab').innerHTML = vocab.map(w => `<option value="${w}">`).join('');
+const opts = vocab.map(w => `<option>${w}</option>`).join('');
+$('bA').innerHTML = opts; $('bB').innerHTML = opts;
+$('bA').value = 'دانشگاه'; $('bB').value = 'من';
+const ctxWords = Object.keys(biNext).sort((a, b) => a.localeCompare(b, 'fa'));
+$('tCtx').innerHTML = ctxWords.map(w => `<option>${w}</option>`).join('');
+$('tCtx').value = ctxWords.reduce((best, w) => Object.keys(biNext[w]).length > Object.keys(biNext[best]).length ? w : best, ctxWords[0]);
+
+/* Full tables */
+$('biAll').innerHTML = '<tr><th>w1</th><th>w2</th><th>Count</th><th>P(w2|w1)</th></tr>' +
+  ctxWords.flatMap(w1 => toDist(biNext[w1]).map(r => `<tr data-w="${w1}"><td>${w1}</td><td>${r.w}</td><td class="num">${fa(r.c)}</td><td class="num">${pct(r.p)}</td></tr>`)).join('');
+$('trAll').innerHTML = '<tr><th>w1 w2</th><th>w3</th><th>Count</th><th>P(w3|w1,w2)</th></tr>' +
+  Object.keys(triNext).sort((a, b) => a.localeCompare(b, 'fa')).flatMap(k => toDist(triNext[k]).map(r => `<tr data-k="${k}"><td>${k.replace('|', ' ')}</td><td>${r.w}</td><td class="num">${fa(r.c)}</td><td class="num">${pct(r.p)}</td></tr>`)).join('');
+
+$('dsList').innerHTML = DATA.map(t => `<li>${t}</li>`).join('');
+$('dsStats').textContent = `(${fa(DATA.length)} جمله، ${fa(sents.flat().length)} کلمه، ${fa(vocab.length)} کلمهٔ متفاوت)`;
+$('bi1').addEventListener('input', () => { biPath = [norm($('bi1').value)]; renderBigram(); });
+['tr1', 'tr2'].forEach(id => $(id).addEventListener('input', () => { trPath = [norm($('tr1').value), norm($('tr2').value)]; renderTrigram(); }));
+['bA', 'bB'].forEach(id => $(id).addEventListener('change', renderBayes));
+$('tRange').addEventListener('input', () => { tally = {}; $('pickOut').innerHTML = ''; renderTemp(); drawTally(); });
+$('tCtx').addEventListener('change', () => { tally = {}; $('pickOut').innerHTML = ''; renderTemp(); drawTally(); });
+$('sample1').addEventListener('click', () => doSample(1));
+$('sample100').addEventListener('click', () => doSample(100));
+
+/* Tabs */
+const renders = { s1: renderBigram, s2: renderTrigram, s3: renderBayes, s4: renderTemp, s5: renderAttn, s6: renderEmb, s7: renderLstm, s8: () => { renderTF(); renderGen(); }, s9: renderBlock, s10: renderTrain, s11: () => { renderDec(); renderBeam(); }, s12: renderFt, s13: renderRl, s14: renderPpl, s15: renderBpe, s16: renderScale, s17: renderCx, s18: renderRm, s19: renderData, s20: renderRecipe, s21: renderKv };
+document.querySelectorAll('nav button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b === btn));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === btn.dataset.tab));
+  renders[btn.dataset.tab]();
+}));
+
+Object.values(renders).forEach(f => f());
+
+/* ===== Authorship notice + simple tamper check =====
+   Note: any HTML file can be edited by whoever has a copy. This check only makes casual changes visible. */
+console.log('%c© 2026 Jalal Raeisi (جلال رئیسی) — https://www.linkedin.com/in/jalal-raeisi-46870b128', 'font-weight:bold;color:#1f6fb5');
+(async () => {
+  const warn = () => { if (!document.getElementById('tamperBar')) document.body.insertAdjacentHTML('afterbegin', '<div class="tamper" id="tamperBar">هشدار: اطلاعات تألیف و مالکیت این صفحه تغییر کرده یا حذف شده است. نسخهٔ اصلی را از منبع رسمی مؤلف (جلال رئیسی) دریافت کنید.</div>'); };
+  try {
+    const els = ['ownName', 'ownLink', 'ownYear'].map(id => document.getElementById(id));
+    if (els.some(e => !e)) return warn();
+    const text = els[0].textContent + '|' + els[1].href + '|' + els[2].textContent;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hex !== '57c375b4825f2bcaf0448e99c6563f705da240ccabe08d91a20ac8670ffada06') warn();
+  } catch (_) { /* crypto.subtle unavailable (insecure context): skip silently */ }
+})();
+</script>
+</body>
+</html>
